@@ -12,7 +12,7 @@ const ITENS := [
 		["manual", "Manual", "Botões MARCHA + e MARCHA − na tela (no teclado: F sobe, Q desce).\nTrocar no corte de giro puxa mais; marcha alta em giro baixo quase não anda."]]],
 	["direcao", "Controle", [["joystick", "Joystick", "Lados viram; puxar pra trás dá grau, empurrar dá RL."],
 		["setas", "Setas", "Setas ◄ ► pra virar, e botões de GRAU e RL separados."]]],
-	["graficos", "Gráficos (pronto)", [["baixo", "Baixo", "Qualquer celular: 60% de resolução, sem sombra, modelos simplificados, 30 FPS."],
+	["graficos", "Gráficos (pronto)", [["baixo", "Baixo", "Qualquer celular: 75% de resolução (o jogo reduz sozinho se precisar), sem sombra, modelos simplificados, 30 FPS."],
 		["medio", "Médio", "Celular intermediário: 75% de resolução, sem sombra, modelos simplificados, 30 FPS."],
 		["alto", "Alto", "Celular forte: visão média, resolução 90%, sombra perto."],
 		["ultra", "Ultra", "Tudo no máximo, sem simplificar nada (PC)."]]],

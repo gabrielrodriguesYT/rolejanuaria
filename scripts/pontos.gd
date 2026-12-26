@@ -8,6 +8,7 @@ const JANELA := 2.5
 const COMBO_MAX := 8
 const VALORES := {joelho = 40.0, grau = 50.0, rl = 70.0, superman = 25.0}
 const NOMES := {joelho = "JOELHO NO CHÃO", grau = "GRAU", rl = "RL", superman = "SUPERMAN"}
+const AVISO_LIGAR := "Você deve ligar a moto antes"
 static var ARQUIVO: String: # na pasta do perfil (scripts/perfil.gd): offline ou do servidor
 	get: return preload("res://scripts/perfil.gd").pasta + "recorde.cfg"
 
@@ -66,6 +67,8 @@ func _process(delta: float) -> void:
 	placar.text = "%d pts\nRecorde: %d" % [total, recorde]
 	if moto.caido:
 		mensagem.text = _aviso if _tempo_aviso > 0.0 else "CAIU! Voltando pra estrada..."
+	elif moto.aviso_ligar > 0.0:
+		mensagem.text = AVISO_LIGAR
 	elif _em_jogo > 0.0:
 		var nomes := []
 		for a in ativas:

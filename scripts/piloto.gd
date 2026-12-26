@@ -16,6 +16,10 @@ const DEDOS := ["Index", "Middle", "Ring", "Pinky"]
 const FECHAR := [1.1, 1.3, 0.9] # quanto cada falange dobra em volta da manopla (rad)
 const DEITAR_MAX := 1.35 # o tronco deita no máximo ~77° a mais pra alcançar o guidão (esportiva: peito no tanque)...$
 const FRENTE_MAX := 0.2 # ...e depois o piloto chega até 20 cm pra frente no banco (encostado no tanque)
+const GIRO_BASE := -0.4 # rad (~-23°): repouso rotacionado ao contrário da aceleração (punho pra cima)
+const GIRO_PUNHO := 0.4 # rad (~23°): ao acelerar gira de volta ao neutro; positivo = topo da mão vai pra trás
+const PUNHO_CENTRO := 1.0 # 1 = centro da mão sempre preso na manopla (punho acompanha o giro)
+const TORCAO_BRACO := 0.22 # rad (~13°): torção do antebraço direito junto, pra girada aparecer no braço e não só na mão
 
 @onready var quadril: Node3D = $Quadril
 @onready var tronco: Node3D = $Quadril/Tronco
@@ -79,6 +83,7 @@ var empinado := 0.0 # grau da moto (rad): o piloto joga o corpo pra frente pra n
 var HANG_OFF := Vector3(0.1, 0.0, 0.35) # na curva: [quadril pro lado (m), quadril descendo (m), tronco deitando (rad)]
 var levantar := 0.0 # metros: sai do banco (pulo do quebra-molas), em pé nas pedaleiras
 var mexer := 0.0 # acelerador menos freio (suavizado): acelerando ele se encolhe, freando levanta o tronco
+var punho := 0.0 # 0..1: acelerador aberto; gira a mão direita em volta da manopla (só motos; scripts/moto.gd)
 
 
 func posar(agachar: float, superman: float, caido := false, joelho := 0.0, pe_chao := 0.0, passo := 0.0) -> void:
@@ -123,6 +128,8 @@ func posar(agachar: float, superman: float, caido := false, joelho := 0.0, pe_ch
 			_membro(lado + "Arm", lado + "ForeArm", lado + "Hand", ombro + Vector3(0.3 * s, -0.45, -0.1), cotovelo_para)
 		else:
 			_membro(lado + "Arm", lado + "ForeArm", lado + "Hand", maos[i][1], cotovelo_para)
+			if i == 1 and punho > 0.0: # o antebraço acompanha o giro do punho (torção no próprio eixo)
+				_torcer(_osso[lado + "ForeArm"], _filho(_osso[lado + "Hand"]).origin, TORCAO_BRACO * punho)
 			_por(_osso[lado + "Hand"], Transform3D(maos[i][0], _filho(_osso[lado + "Hand"]).origin))
 
 		var anca := _filho(_osso[lado + "UpLeg"]).origin
@@ -152,7 +159,14 @@ func _na_manopla(i: int) -> Array:
 	palma = (palma - eixo * palma.dot(eixo)).normalized()
 	var p: Array = _punho[i]
 	var mao := Basis(eixo, palma, eixo.cross(palma)) * Basis(p[0], p[1], (p[0] as Vector3).cross(p[1])).transposed()
-	return [mao, to_local(manopla.global_position) - mao * p[2]]
+	var centro := to_local(manopla.global_position)
+	var alvo: Vector3 = centro - mao * p[2]
+	if i == 1: # acelerador: a mão direita já sai um pouco levantada e gira o resto em volta da manopla
+		var base := Basis(eixo, GIRO_BASE) * mao
+		var girada := Basis(eixo, GIRO_BASE + GIRO_PUNHO * punho) * mao
+		mao = girada
+		alvo = (centro - base * p[2]).lerp(centro - girada * p[2], PUNHO_CENTRO)
+	return [mao, alvo]
 
 
 ## Quadril no banco e o tronco dobrando aos poucos nas 3 vértebras (como `tronco` manda), até as clavículas.
@@ -219,6 +233,12 @@ func _apontar(b: int, filho: int, alvo: Vector3) -> void:
 	var t := _filho(b)
 	var antes := (t.basis * esqueleto.get_bone_rest(filho).origin).normalized()
 	_por(b, Transform3D(Basis(Quaternion(antes, (alvo - t.origin).normalized())) * t.basis, t.origin))
+
+
+## Gira o osso no próprio eixo (na direção do filho), sem tirar o filho do lugar.
+func _torcer(b: int, filho: Vector3, ang: float) -> void:
+	var t: Transform3D = _g[b]
+	_por(b, Transform3D(Basis((filho - t.origin).normalized(), ang) * t.basis, t.origin))
 
 
 ## IK de 2 ossos com as medidas do modelo: dobra a junta pro lado de `polo` e leva a ponta (punho/tornozelo) até `alvo`.

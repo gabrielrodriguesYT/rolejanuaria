@@ -36,6 +36,14 @@ const TEMPO_QUEDA := 3.0
 const SENTADO := 0.1 # do banco até a junta do quadril do piloto (a bunda e a calça no meio)
 ## olho_atras (MOTOS): metros a mais pra trás na vista de 1ª pessoa, no espaço da moto (as carenadas ficam ~0,3 m atrás da manopla, como a ZX-10R)
 const OLHO_ATRAS := Vector3(0, 0.13, 0.34) # 1ª pessoa mais atrás e acima: de onde o piloto vê o tanque, o guidão e os retrovisores
+## Câmera de 1ª pessoa: compensa o piloto abaixando ao acelerar/agachar e o guidão baixo das esportivas (curvar),
+## pra pista continuar aparecendo à frente. Valores em rad (pitch) e m (altura no espaço da moto); ajuste fino aqui.
+const CAM_FP_MEXER_PITCH := 0.10 # o piloto.mexer deita o tronco 0,1 rad (scripts/piloto.gd)
+const CAM_FP_AGACHAR_PITCH := 0.10 # de normal pra agachado a cabeça cai 0,1 rad (scripts/piloto.gd)
+const CAM_FP_CURVAR_PITCH := 1.0 # fração do curvar compensada (guidão baixo das esportivas)
+const CAM_FP_MEXER_ALTURA := 0.025 # m
+const CAM_FP_AGACHAR_ALTURA := 0.03 # m
+const CAM_FP_ESPORTIVA_ALTURA := 0.02 # m quando curvar = 0,1
 const RE_MAX := 1.4 # m/s (~5 km/h): de ré, empurrando a moto com os pés no chão
 const RE_CARRO := 6.0 # m/s: o carro dá ré com o motor
 const ESTERCO := 0.6 # rad: o máximo que as rodas da frente do carro viram
@@ -305,6 +313,7 @@ var _rodas_cg: Array[Node3D] = []
 var _base_cg := {} # posições originais das mãos e da câmera na CG
 var _pecas_modelo: Array[Node] = [] # peças da outra moto, postas no lugar das da CG
 var ligada := true # motor ligado: desce, ele desliga; montou, tem que apertar o botão de ligar (tecla L)
+var aviso_ligar := 0.0 # segundos restantes do aviso "Você deve ligar a moto antes" (HUD/Grau, lido em scripts/pontos.gd)
 var parada := false # o jogador desceu (scripts/a_pe.gd): no descanso, sem piloto, sem ler os controles
 var _quadril := Vector3(0, 0.86, 0.2) # onde o quadril do piloto fica (no banco), em Visual
 var sem_gasolina := false # tanque vazio (scripts/gasolina.gd): o motor morre, só anda no embalo
@@ -462,6 +471,7 @@ func trocar_moto(nome: String) -> void:
 	_volante = null
 	_entre = 1.31
 	piloto.visible = not carro
+	piloto.punho = 0.0 # troca de veículo (inclusive carro): punho normal, sem acelerador aberto
 	for mao in maos:
 		mao.visible = not carro
 	if not _base_cg.has("tp"):
@@ -1284,8 +1294,10 @@ func _rodas_e_direcao(delta: float) -> void:
 ## Desceu (true) ou subiu de novo: parada no descanso lateral, sem o piloto.
 func estacionar(sim: bool) -> void:
 	parada = sim
-	if sim and mundo != null:
-		ligada = false
+	if sim:
+		piloto.punho = 0.0
+		if mundo != null:
+			ligada = false
 	velocidade = 0.0
 	_superman = false
 	_s = 0.0
@@ -1395,6 +1407,7 @@ func _process(delta: float) -> void:
 		return
 	if parada:
 		return
+	aviso_ligar = maxf(aviso_ligar - delta, 0.0)
 	if Input.is_action_just_pressed("camera"):
 		primeira_pessoa = not primeira_pessoa
 		_orbita = 0.0
@@ -1402,6 +1415,7 @@ func _process(delta: float) -> void:
 	if InputMap.has_action("ligar_moto") and Input.is_action_just_pressed("ligar_moto") and not caido:
 		ligada = not ligada
 		if ligada:
+			aviso_ligar = 0.0
 			rpm = _rpm_lenta * 1.8 # a partida: o giro sobe e cai pra lenta
 	if mundo != null:
 		_cam_atraso = clampf(_cam_atraso - wrapf(rotation.y - _rumo_antes, -PI, PI), -0.5, 0.5)
@@ -1423,6 +1437,8 @@ func _process(delta: float) -> void:
 	elif caido:
 		_cair(delta)
 	else:
+		if not ligada and aviso_ligar <= 0.0 and (Input.is_action_just_pressed("acelerar") or Input.get_action_strength("acelerar") > 0.0):
+			aviso_ligar = 2.0
 		acel = 0.0 if sem_gasolina or not ligada else Input.get_action_strength("acelerar")
 		acelerador = acel
 		if travada:
@@ -1460,9 +1476,20 @@ func _process(delta: float) -> void:
 
 	# câmeras: a cabeça compensa metade da inclinação; deitado, olha o painel e a pista por cima dele
 	var rapidez := velocidade / vel_max
-	_cam_fp.rotation = Vector3(-0.09, 0, 0) if carro else Vector3(lerpf(-0.47, -0.18, _s), 0, -_inclinacao * 0.5)
+	var compensa_pitch := 0.0
+	var compensa_altura := 0.0
+	if _cam_fp == camera_fp and not caido:
+		var deitado := 1.0 - _s
+		var agachar_fp: float = smoothstep(11.0, 30.0, velocidade) * float(_moto.get("agacha", 1.0))
+		var curvar_fp: float = _moto.get("curvar", 0.0)
+		var esportiva_fp := clampf(curvar_fp / 0.1, 0.0, 1.0)
+		var acelerando := maxf(piloto.mexer, 0.0) * deitado # frear levanta o tronco: não precisa compensar
+		compensa_pitch = CAM_FP_MEXER_PITCH * acelerando + CAM_FP_AGACHAR_PITCH * agachar_fp * deitado + CAM_FP_CURVAR_PITCH * curvar_fp * deitado
+		compensa_altura = CAM_FP_MEXER_ALTURA * acelerando + CAM_FP_AGACHAR_ALTURA * agachar_fp * deitado + CAM_FP_ESPORTIVA_ALTURA * esportiva_fp * deitado
+	_cam_fp.rotation = Vector3(-0.09, 0, 0) if carro else Vector3(lerpf(-0.47, -0.18, _s) + compensa_pitch, 0, -_inclinacao * 0.5)
 	if _cam_fp == camera_fp: # a vista do piloto com o acerto do banco (o corpo fica sentado no banco de verdade)
-		camera_fp.position = _olho + camera_fp.get_parent().global_basis.inverse() * (visual.global_basis * (ajuste.banco + Vector3(0, 0, _moto.get("olho_atras", 0.0))) * (1.0 - _s)) # deitado: a vista vai com a cabeça até o painel
+		var vista: Vector3 = ajuste.banco + Vector3(0, 0, _moto.get("olho_atras", 0.0))
+		camera_fp.position = _olho + camera_fp.get_parent().global_basis.inverse() * (visual.global_basis * (vista * (1.0 - _s) + Vector3(0, compensa_altura, 0))) # deitado: a vista vai com a cabeça até o painel
 	_cam_fp.v_offset = (0.0015 + 0.002 * _carga) * (3.0 if na_terra else 1.0) * (0.4 if carro else 1.0) * sin(Time.get_ticks_msec() * rpm / 60000.0 * TAU) # motor tremendo
 	var emocao := 1.0 if _moto.cc <= 300 and not carro else 0.6 # moto pequena: a sensação de velocidade compensa a falta dela
 	_cam_fp.fov = lerpf(70.0, 82.0, rapidez) if carro else lerpf(80.0, 80.0 + 18.0 * emocao, rapidez)
@@ -1556,6 +1583,7 @@ func _pilotar(delta: float, acel: float) -> void:
 	# curva: a moto vira de verdade; a inclinação vem da própria curva (tangente = velocidade * giro / g)
 	var lado := Input.get_axis("esquerda", "direita")
 	if carro:
+		piloto.punho = 0.0 # carro não tem punho de acelerador (o piloto nem aparece)
 		_dirigir(delta, lado, frear)
 		return
 	# o giro máximo é o que dá INCLINACAO_MAX nessa velocidade; deitado (superman) faz curva melhor e responde mais rápido
@@ -1603,6 +1631,7 @@ func _pilotar(delta: float, acel: float) -> void:
 	piloto.empinado = maxf(grau, 0.0)
 	# no pulo do quebra-molas (3ª pessoa) o piloto sai do banco: em pé nas pedaleiras, as mãos no guidão
 	piloto.levantar = lerpf(piloto.levantar, 0.0 if primeira_pessoa else clampf(_ar * 0.45 + maxf(_vy, 0.0) * 0.03, 0.0, 0.24), 1.0 - exp(-12.0 * delta))
+	piloto.punho = lerpf(piloto.punho, Input.get_action_strength("acelerar"), 1.0 - exp(-12.0 * delta)) # moto: gira o punho direito junto com o botão; soltou, volta ao normal
 	piloto.posar(agachar, _s, false, joelho, _pes, _passo)
 	for i in 2:
 		faiscas[i].position = piloto.joelhos[i]
@@ -1760,6 +1789,7 @@ var queda_extra := 0.0 # com a polícia perto demora mais pra levantar (scripts/
 
 func _comecar_queda(tipo: Queda) -> void:
 	caido = true
+	piloto.punho = 0.0
 	risco = 0.0
 	_tempo_queda = 0.0
 	_tipo_queda = tipo

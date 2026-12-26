@@ -127,7 +127,7 @@ func _ready() -> void:
 	add_child(voltar)
 
 
-## Nível dos gráficos: 0 baixo, 1 médio, 2 alto, 3 ultra. Sem escolha salva: celular começa no baixo, PC no ultra.
+## Nível dos gráficos: 0 baixo, 1 médio, 2 alto, 3 ultra. Sem escolha salva: celular começa no baixo, PC no alto.
 static func graficos() -> int:
 	return maxi(NIVEIS.find(valor("graficos")), 0)
 
@@ -137,7 +137,11 @@ static func valor(chave: String, cfg: ConfigFile = null) -> String:
 	if cfg == null:
 		cfg = ConfigFile.new()
 		cfg.load(ARQUIVO)
-	var nivel := maxi(NIVEIS.find(cfg.get_value("controle", "graficos", NIVEIS[nivel_padrao()])), 0)
+	var def := NIVEIS[nivel_padrao()]
+	var graf := cfg.get_value("controle", "graficos", def)
+	if graf == "ultra" and not OS.has_feature("mobile"):
+		graf = "alto" # Previne que notebooks/PCs carreguem "Ultra" de saves antigos e travem
+	var nivel := maxi(NIVEIS.find(graf), 0)
 	if chave == "graficos":
 		return NIVEIS[nivel]
 	if PRONTOS.has(chave):
@@ -150,8 +154,8 @@ static func valor(chave: String, cfg: ConfigFile = null) -> String:
 
 static func nivel_padrao() -> int:
 	if not OS.has_feature("mobile"):
-		return 3
-	return 0 # todo celular começa no baixo: RAM não diz nada da GPU (o Moto G56 de 8 GB não abria no médio)
+		return 2 # Alto por padrão no PC/notebook para evitar travar em hardwares intermediários/fracos
+	return 0 # todo celular começa no baixo: RAM não diz nada da GPU
 
 
 func _escolher(chave: String, escolha: String, explica: Label, texto: String) -> void:

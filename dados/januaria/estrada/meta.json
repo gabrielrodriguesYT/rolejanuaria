@@ -1,0 +1,21 @@
+{
+ "origem_imagem": [
+  -44700.0,
+  -20940.0
+ ],
+ "mpx": 16.0,
+ "tile": 64,
+ "ruas": [
+  "Avenida Maria da Conceição Pimenta",
+  "LMG-603",
+  "LMG-604"
+ ],
+ "marcos": {
+  "portal_bonito": [
+   -40558.84,
+   -17760.04,
+   166.2,
+   1.3152
+  ]
+ }
+}

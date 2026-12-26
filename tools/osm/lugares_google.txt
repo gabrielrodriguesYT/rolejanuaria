@@ -1,0 +1,505 @@
+Loteria A Vencedora;-15.487438;-44.362813;loterica
+CENTRAL LOTERIAS;-15.480244;-44.368295;loterica
+Loterica Minas Loterias;-15.485631;-44.363599;loterica
+Minas Loterias de Januária;-15.480602;-44.364304;loterica
+Gellak Januária;-15.488832;-44.362503;lanche
+TREM BOM ACAITERIA E SORVETERIA JANUARIA;-15.486732;-44.359364;restaurante
+Amora açaiteria e sorveteria;-15.476504;-44.371135;acai
+Tô Aqui Açaiteria e SorveteriaJanuária;-15.476406;-44.371319;acai
+O REI DO AÇAI;-15.480970;-44.368005;acai
+CIA DO AÇAÍ;-15.483318;-44.367333;acai
+Varanda Açaí;-15.484898;-44.367659;acai
+SolMais Açai Express;-15.485979;-44.365400;acai
+SORVETERIA E AÇAÍTERIA DOCE SABOR;-15.477151;-44.375376;acai
+Quero+Açaí;-15.460567;-44.351777;acai
+Açaí energy power;-15.473453;-44.373423;acai
+Frutos de Goiás Januária Sorveteria e Açaiteria;-15.491378;-44.361052;acai
+Empório do Açaí;-15.473073;-44.365887;acai
+Gl_acaiteria;-15.480919;-44.367719;acai
+Villa acai;-15.481780;-44.367852;acai
+Açaí melhor sabor.;-15.466026;-44.371377;acai
+Point do Açai;-15.472181;-44.366602;acai
+Willian Lanches & Pizzaria;-15.484816;-44.369058;lanche
+Trem bom açaí teria;-15.484984;-44.391343;acai
+Berry's Iced Food Januária - Sorveteria;-15.490982;-44.360440;acai
+CASA DO AÇAI;-15.483961;-44.365232;acai
+Açai Beira Rio;-15.489245;-44.357775;acai
+Fruit Açaiteria;-15.482391;-44.367483;acai
+Açaí Delícias;-15.458180;-44.356704;acai
+Topjan açaí Hot dog;-15.473182;-44.373522;acai
+AÇAÍ & CONVENIÊNCIA;-15.470944;-44.375516;acai
+Açaí do Juju;-15.481923;-44.384684;acai
+Canoeiro Fast Food;-15.486267;-44.365753;lanche
+Açai da Si;-15.488753;-44.362003;acai
+Sorveteria Castilho;-15.472710;-44.366779;acai
+Hamburgueria Snackflix;-15.484898;-44.367659;lanche
+Ponto do Açaí e Lanche;-15.443437;-44.399026;acai
+SUPREME AÇAITERIA;-15.477717;-44.354344;acai
+Reis Açai;-15.480290;-44.371059;acai
+SABOR DE CASA;-15.484270;-44.372944;lanche
+Paladar Pastelaria;-15.488235;-44.365405;acai
+Praça Pres. Getúlio Vargas;-15.491429;-44.360412;restaurante
+Mió Lanchonete e Sorveteria;-15.489829;-44.365310;acai
+Açaí 4irmãs;-15.499679;-44.375195;acai
+SORVEJAN;-15.484078;-44.364276;acai
+Quero Lanche;-15.483816;-44.359379;lanche
+Sorvetes Bicotas 2;-15.478336;-44.375880;acai
+Mió Lanchonete e Sorveteria - Unidade Centro;-15.484401;-44.364246;acai
+Açaí Energy Natural;-15.496928;-44.371933;acai
+Restaurante & Lanchonete Açai;-15.486913;-44.361634;acai
+Casa dos Pães;-15.489887;-44.361703;acai
+Supermercado Bom Preço;-15.475489;-44.371962;loja
+Praca Esportes Jadete;-15.472463;-44.366674;academia
+RONDA FIT LTDA;-15.485285;-44.365766;academia
+ACADEMIA ELITE SPORTS FITNESS;-15.479161;-44.367705;academia
+Top Gym IV;-15.483512;-44.364765;academia
+Energia Academia;-15.491547;-44.359826;academia
+Academia Barra Centro de Treinamento - Barra CT - Unidade I;-15.475851;-44.371809;academia
+M7+ Academia;-15.479043;-44.375415;academia
+Academia Aika Sports;-15.491202;-44.361252;academia
+Taurus Academia;-15.484964;-44.360536;academia
+Marinho's Prime Academia;-15.484050;-44.366361;academia
+Academia Barra Centro de Treinamento - Barra CT - Unidade II;-15.490250;-44.369501;academia
+MULHERES EM MOVIMENTO;-15.479183;-44.370911;academia
+STUDIO PERSONAL FITNESS;-15.482823;-44.361682;academia
+Bravus CT;-15.485759;-44.359769;academia
+Home Gym;-15.444234;-44.398378;academia
+Tati Vieira Personal Trainer;-15.487937;-44.363851;academia
+Academia Julião Team Januária - Jiu-jitsu;-15.476028;-44.372805;academia
+Black Rock Artes Marciais;-15.476028;-44.372805;academia
+Team Durães - Jiu Jitsu e Muay Thai;-15.478507;-44.367193;academia
+Malu Fit Store;-15.483975;-44.366514;loja
+Capoeira sinha do reino;-15.484696;-44.355521;academia
+Dona moça fitness;-15.488160;-44.362618;academia
+Unimontes Campus Januaria-MG;-15.479510;-44.366183;academia
+Dojo Damasceno;-15.478444;-44.364957;academia
+Academia Musical;-15.471716;-44.362732;academia
+Império Suplementos MG;-15.479988;-44.367127;academia
+Corpus - Fisioterapia Estética & Pilates;-15.479893;-44.373361;academia
+R. Várzea dos Poções, 21 - Próximo a - Centro;-15.484322;-44.366756;academia
+Associação comunitária do Barreiro;-15.469123;-44.426835;academia
+UNIMONTES - Campus Januaria;-15.479428;-44.366288;academia
+Januária MG;-15.488758;-44.362007;escola
+Nutricionista Amanda Escobar;-15.488547;-44.363824;academia
+Pracinha da vereda;-15.488758;-44.362007;academia
+Sesc Pousada Januária;-15.478153;-44.385826;academia
+Academia Ar Livre;-15.601159;-44.769810;academia
+Auto Posto Central;-15.480218;-44.368134;loja
+Posto Alvorada;-15.471134;-44.375383;posto
+Posto Oliveira/Ale;-15.496373;-44.370766;posto
+Posto Shell;-15.496343;-44.370804;posto
+Posto Petrobras;-15.480158;-44.368069;posto
+Posto Petrobras;-15.477352;-44.366838;posto
+Posto Vip;-15.483433;-44.367144;posto
+Posto Itapiraçaba;-15.487965;-44.365261;posto
+Posto Joelma;-15.490895;-44.364961;posto
+Jb Combustiveis;-15.480641;-44.356602;posto
+Posto Petrobras;-15.488000;-44.365220;posto
+Posto Petrobras;-15.491898;-44.366316;posto
+Posto BH;-15.490915;-44.364945;posto
+Lubrificantes Pioneiro;-15.480195;-44.368116;posto
+ALVORADA POSTO;-15.487903;-44.365273;posto
+Posto Pioneiro;-15.491840;-44.366467;posto
+Branca;-15.471092;-44.375374;posto
+Cícero S Barros;-15.495855;-44.370549;posto
+Vibra Energia;-15.477284;-44.366669;posto
+Branca;-15.490906;-44.364990;posto
+Vibra Energia;-15.491873;-44.366413;posto
+Garagem 91;-15.479528;-44.361942;posto
+Lava Auto Santana;-15.473442;-44.373604;posto
+Januária mg;-15.488758;-44.362007;posto
+Diego Transportes - MG;-15.486076;-44.370357;posto
+Renova Clean;-15.474967;-44.379016;posto
+Central Seguradora Reboque e Guincho;-15.480116;-44.368458;posto
+Rafael guincho januária;-15.474184;-44.364080;posto
+Expresso Solução Januária;-15.478368;-44.368798;posto
+Lubrifica Express;-15.483891;-44.363619;posto
+Real Sul Janúaria;-15.478447;-44.368762;posto
+Lavauto No Grau;-15.483805;-44.367455;posto
+Bianchi Garagem;-15.475734;-44.367294;posto
+PitStop;-15.486382;-44.364611;posto
+Empresa Gontijo de Transportes;-15.478227;-44.368799;posto
+Fundo de Quintal Heavy Sound;-15.472253;-44.374643;posto
+V8 ESTÉTICA AUTOMOTIVA;-15.474192;-44.371927;posto
+Espaço Jotta;-15.469415;-44.375998;posto
+Restaurante Sabor de Minas;-15.496401;-44.370713;restaurante
+Estacionamento Cestão da Economia;-15.486134;-44.363594;posto
+Central Car Peças Acessórios e Oficina;-15.480156;-44.368112;motos
+Auto Center Viana;-15.486421;-44.364676;motos
+Lavagem Garagem 91;-15.479524;-44.361945;posto
+Elitecar estética automotiva;-15.473470;-44.373661;posto
+Empresa Gontijo de Transportes Ltda;-15.486358;-44.358606;posto
+Lowcarfilm;-15.467791;-44.369482;posto
+Borracharia Major & Cia;-15.483363;-44.367804;posto
+Space Car;-15.485485;-44.361386;posto
+Patio da policia;-15.482674;-44.379504;posto
+Supermercado CESTÃO DA ECONOMIA;-15.486346;-44.363455;loja
+VR Multimarcas Januária;-15.480218;-44.368098;motos
+Bosch Car Service - Minas Peças de Januária;-15.491884;-44.366399;motos
+BH Atacado e Varejo;-15.489790;-44.365231;loja
+Supermercado Pag Pouco;-15.484031;-44.364577;mercado
+SUPERMERCADOS CARIBÉ I;-15.485755;-44.364774;mercado
+Supermercados BH;-15.478655;-44.369368;loja
+Supermercado Nacional;-15.483035;-44.357960;mercado
+Mega Feira Centro;-15.484867;-44.364354;mercado
+Mercadinho de Vânia e Pú;-15.485844;-44.372233;mercado
+Mart Minas - Atacado & Varejo;-15.495552;-44.370259;mercado
+Mini Mercado Esquinão;-15.492796;-44.363243;mercado
+Mercadinho E Mercearia Mendonça;-15.468452;-44.376420;mercado
+Supermercado Terra Norte;-15.484670;-44.364460;mercado
+Mercado Municipal de Januária;-15.485624;-44.364109;loja
+Supermercados Montalvânia;-15.484030;-44.364467;mercado
+Supermercado Favorito;-15.484565;-44.355752;mercado
+Supermercado Preço Baixo;-15.492242;-44.366285;mercado
+Porto Supermercado;-15.478771;-44.368076;mercado
+Supermercado Rocha;-15.475673;-44.377145;mercado
+Maar Supermercado;-15.483419;-44.358675;mercado
+Ceasa de Januária;-15.478453;-44.368031;mercado
+supermercado sao joao;-15.488758;-44.362007;mercado
+Super Azevedo;-15.484855;-44.363764;mercado
+MERCADINHO KAMILA;-15.471564;-44.366480;mercado
+Mega Feira;-15.472275;-44.374348;mercado
+Supermercado Fabrício;-15.479203;-44.368522;mercado
+Mercadinho Kamila;-15.465910;-44.369631;mercado
+Terminal Rodoviário de Januária;-15.478391;-44.368789;loja
+Supermercado São José;-15.496417;-44.371498;mercado
+Farturao 2 irmãos;-15.486734;-44.365554;mercado
+Mercearia Ribeiro;-15.473371;-44.368656;mercado
+MERCADINHO ELDORADO;-15.473475;-44.376812;mercado
+Supermercado Nunes;-15.481092;-44.366963;mercado
+Mercearia Novo Tempo;-15.466561;-44.373585;mercado
+Comercial Prates Januária;-15.482484;-44.354116;mercado
+Supermercado Azevedo SÃO FRANCISCO;-15.486623;-44.389091;mercado
+MANIA LANCHES;-15.473557;-44.368417;lanche
+Mine Mercado Andradina;-15.464911;-44.367822;mercado
+Mercadão do Produtor de Januária - Filial;-15.478842;-44.369125;farmacia
+Juscelino Ferreira Mota;-15.480350;-44.356427;mercado
+Mercearia Do Messias;-15.476786;-44.361822;mercado
+Mini Mercado Real;-15.484310;-44.364236;mercado
+GUEDES MERCADINHO;-15.480838;-44.367902;mercado
+Mercearia Pais e Filhos;-15.478518;-44.363329;mercado
+MERCADINHO SOUZA;-15.473297;-44.378258;mercado
+Super Azevedo;-15.494752;-44.375583;mercado
+Supermercado Novo Milênio - Boa Vista;-15.458598;-44.356460;mercado
+CARIBE PADARIA E LANCHONETE;-15.489974;-44.359518;mercado
+CENTRAL HORTIFRUTI ATACADO JANUÁRIA;-15.466942;-44.375143;mercado
+Mercado Viana;-15.490575;-44.369906;mercado
+Supermercados OPÇÃO SANTOS;-15.492983;-44.377424;mercado
+Cumbuca Mineira;-15.475205;-44.375151;mercado
+Hortifruti VAI e VEM;-15.480593;-44.367350;mercado
+Lanchonete Super Caribé;-15.485755;-44.364774;mercado
+Mercearia Rodrigues e Borborema;-15.480913;-44.367047;mercado
+GSA ATACADAO DO SAL;-15.479994;-44.367885;mercado
+Casa Do Tempero E Cia;-15.485967;-44.363852;mercado
+MERCADO LIBERDADE;-15.458800;-44.355675;mercado
+Drogaria Minas-Brasil;-15.486824;-44.363163;loja
+Drogaria Luíza;-15.482173;-44.366032;farmacia
+Farmácia São Lucas - Januária;-15.487013;-44.362925;farmacia
+Farmácia Juliana;-15.489455;-44.362168;farmacia
+Drogaria Santo Antônio - Matriz;-15.479758;-44.368063;farmacia
+Farmácia Droga Rede Del Rey;-15.487453;-44.363457;farmacia
+Drogaria Santo Antônio - Filial;-15.486866;-44.363011;farmacia
+Drogaria dos anjos - Rede inova Janúaria MG;-15.487151;-44.362828;farmacia
+Drogarias Carneiro;-15.489143;-44.366196;farmacia
+Drogaria São José-Januária;-15.487101;-44.363225;farmacia
+DROGARIA MENOR PREÇO;-15.478866;-44.369081;farmacia
+Drogaria Madureira;-15.486438;-44.364557;farmacia
+Farmácia Januaria;-15.486480;-44.363385;farmacia
+Farmácia Central;-15.483312;-44.365023;farmacia
+Drogarias Ultra Popular;-15.480787;-44.367147;farmacia
+Fmbr Drogaria;-15.476009;-44.371402;farmacia
+Drogaria Uniminas;-15.482802;-44.365516;farmacia
+Drogaria SAUDE POPULAR;-15.474484;-44.372758;farmacia
+Drogaria Unifarma;-15.480088;-44.367808;farmacia
+Julmar;-15.487403;-44.363413;farmacia
+INTER FARMA;-15.483762;-44.364757;farmacia
+Farmácia Catedral Ltda;-15.480602;-44.364304;farmacia
+Farmácia Daqui;-15.479038;-44.368893;farmacia
+Drogaria Popular Parte Alta;-15.474494;-44.372592;farmacia
+Januária;-15.489995;-44.363554;farmacia
+Drogaria Ideal;-15.487224;-44.362936;farmacia
+Biofármacos;-15.487352;-44.362858;farmacia
+Farmácia Vila Rica;-15.487612;-44.362782;farmacia
+Farmácia do Trabalhador Januaria (Parte alta );-15.475504;-44.371716;farmacia
+Drogaria Anjo Da Guarda;-15.485630;-44.363569;farmacia
+Lojão do Boi;-15.486073;-44.364286;farmacia
+Drogarias Carneiro;-15.480173;-44.367693;farmacia
+Interfarma;-15.487706;-44.362491;farmacia
+Drogaria Santa Clara;-15.483739;-44.364765;farmacia
+Rede Popular de Farmácias;-15.487478;-44.364246;farmacia
+Farmácia de Minas - Unidade de Januária;-15.487820;-44.364837;farmacia
+Saúde Farma;-15.483157;-44.358255;farmacia
+Millenium Farmácia de Manipulação;-15.487689;-44.365004;farmacia
+Drogarias Prime;-15.485684;-44.363677;farmacia
+Drogaria Tejuco;-15.478309;-44.363742;farmacia
+Clínica Veterinária Vet Center 24h;-15.482674;-44.363337;farmacia
+Isa Carla Rodrigues;-15.487101;-44.363225;farmacia
+Drogaria Popular Mais Brasil;-15.496147;-44.371103;farmacia
+Luzia Iraci de Queiroz;-15.480602;-44.364304;farmacia
+Farmácias Pague Menos;-15.481209;-44.363222;farmacia
+Laboratório Santo Antonio;-15.487668;-44.364548;farmacia
+Agronunes & Casa Da Lavoura;-15.480663;-44.367245;loja
+Solange;-15.492850;-44.375077;farmacia
+Hotel Brillhante;-15.479785;-44.367853;farmacia
+Restaurante e Hamburgueria Sertão Minas;-15.483568;-44.364893;lanche
+Spaghetti & Cia;-15.481976;-44.355006;lanche
+Restaurante Hawai;-15.492975;-44.361432;restaurante
+Cantina da Rose;-15.487341;-44.361572;lanche
+Restaurante Pimenta Mineira;-15.485427;-44.365564;restaurante
+Dom Francisco Bistrô Pub;-15.491331;-44.359623;restaurante
+Black Sab'Bar;-15.493071;-44.361469;restaurante
+Kika's Bar E Restaurante;-15.483112;-44.361446;lanche
+Restaurante Zé de Lucas;-15.481869;-44.369519;restaurante
+Roots Beira rio;-15.490833;-44.359218;lanche
+Bar do Pedrão;-15.474606;-44.374065;restaurante
+Restaurante Bom Prato;-15.489024;-44.360435;restaurante
+Restaurante Babalu;-15.489843;-44.360730;restaurante
+Vila do Sabor - Pastelaria e Petiscaria;-15.483213;-44.367008;lanche
+Restaurante e peixaria caipira grill;-15.491482;-44.363382;restaurante
+Misuta Sushi;-15.484905;-44.365907;lanche
+Restaurante cozinha mineira;-15.454145;-44.369971;restaurante
+Viva Hotel e Restaurante;-15.492434;-44.360599;restaurante
+Pizzaria Tutto Bello;-15.491506;-44.360937;lanche
+Bar e Lanchonete Ponto X;-15.490931;-44.360602;lanche
+Bar e Petiscaria Recanto Das Mangueiras;-15.448078;-44.376569;lanche
+Restaurante Danado de Bom;-15.484357;-44.365850;restaurante
+BR MANIA JANUÁRIA;-15.480156;-44.368112;lanche
+Lanchonete Ponto Y;-15.488317;-44.366823;lanche
+Takay Sushi;-15.481328;-44.367034;restaurante
+Restaurante SABOR DA TERRA;-15.485522;-44.363425;restaurante
+Restaurante do Marcilio;-15.483759;-44.358478;restaurante
+CASA DA BATATA FRITA JANUARIA;-15.483439;-44.358644;restaurante
+Januária;-15.480015;-44.367397;restaurante
+Refeitório IFNMG- Januária;-15.449159;-44.366591;restaurante
+PAULÃO RESTAURANTE;-15.478011;-44.367436;restaurante
+Cabana Gourmet;-15.482796;-44.363415;restaurante
+Best quality burguer;-15.482057;-44.367482;lanche
+CANTINHO DO AÇAI;-15.448629;-44.372082;restaurante
+Restaurante Avenida;-15.471949;-44.374568;restaurante
+RESTAURANTE E CHURRASCARIA XODÓ MINEIRO;-15.487011;-44.364068;restaurante
+Restaurante Sabor E Saúde;-15.489698;-44.361771;restaurante
+Wback Burguer;-15.488126;-44.358367;lanche
+Italian Express;-15.484167;-44.362465;lanche
+Espaço/Restaurante Casa de Cheiro;-15.455674;-44.357892;restaurante
+Altas Horas;-15.491260;-44.361178;restaurante
+Restaurante Artempero;-15.482849;-44.352468;restaurante
+Restaurante DAORA;-15.478976;-44.366163;restaurante
+RESTAURANTE Sabor Caseiro;-15.481408;-44.367835;restaurante
+Del Grando Pizzaria e Hamburgueria;-15.491378;-44.361052;lanche
+Monster Burguer Janu;-15.470121;-44.369927;lanche
+Caseiro Lanches;-15.473812;-44.367523;lanche
+UAI LANCHES;-15.487763;-44.365956;lanche
+MADÁ Food - Hamburgueria em Januária;-15.493780;-44.379276;lanche
+DG BURGERS;-15.480589;-44.367943;lanche
+IMPERIO BURGUER JANUARIA;-15.475908;-44.374820;lanche
+Hambúrgueria Nossa Casa;-15.476163;-44.367015;lanche
+Viola Lanches;-15.477565;-44.367043;lanche
+TADEUZINHO LANCHES;-15.478676;-44.368415;lanche
+Big Burger Hamburgueria;-15.480225;-44.368274;lanche
+Hamburgueria e pizzaria londres;-15.480635;-44.367786;lanche
+Star burguer;-15.458991;-44.355664;lanche
+Pastel da Dilma;-15.457113;-44.367270;lanche
+Roney lanches e pizzaria;-15.472356;-44.366027;lanche
+Pizzaria Desejo;-15.464963;-44.367610;lanche
+Ronei lanches;-15.488758;-44.362007;lanche
+Home Burger Hamburgueria Artesanal;-15.481071;-44.367323;lanche
+Mac lanches;-15.491448;-44.359658;lanche
+Vitrinni Burguer;-15.491214;-44.360216;lanche
+O Delicioso;-15.491625;-44.360620;lanche
+andreza lanchonete;-15.490219;-44.361314;lanche
+Casa da Coxinha;-15.486899;-44.363264;lanche
+Choperia Laybeer;-15.477282;-44.362859;lanche
+Espetos +;-15.482149;-44.367795;lanche
+Casa do Hot Dog & Hambúrgueres;-15.486497;-44.368536;lanche
+Pizza House;-15.479824;-44.368361;lanche
+Lanchonete Lannchinho;-15.489757;-44.361726;lanche
+franklinpizzariadelivery;-15.483928;-44.360641;lanche
+Wschurrasquinho do velho chico;-15.486950;-44.372321;lanche
+HORA DO LANCHE;-15.481908;-44.366554;lanche
+The Best Burger;-15.491309;-44.360107;lanche
+Maju Store Moda e Acessórios;-15.481582;-44.366890;loja
+Peque Luxe;-15.486899;-44.363264;loja
+Superene Magazine;-15.483648;-44.364869;loja
+LOJÃO DO BRÁS;-15.487491;-44.362603;loja
+Nunes Modas Ltda;-15.487675;-44.362451;loja
+L&L Modas Januária;-15.482228;-44.385978;roupas
+Tendência Boutique;-15.491483;-44.360356;roupas
+Cravo e Canela;-15.489291;-44.362710;loja
+Encanto;-15.485623;-44.363648;loja
+Loja Charmosa Januária;-15.487098;-44.363722;loja
+Banco Mercantil;-15.490009;-44.361327;banco
+BANCO DO BRASIL - JANUARIA - Agência 283;-15.489841;-44.361251;banco
+Banco Sicoob;-15.488449;-44.362905;banco
+Banco do Nordeste;-15.489761;-44.359543;banco
+Banco Bradesco - Agência 1943;-15.489229;-44.362561;banco
+Caixa Econômica Federal;-15.486254;-44.361007;banco
+Banco do Brasil (Ag 0283-6);-15.489755;-44.361273;banco
+Banco Itaú - Agência 3123;-15.489592;-44.361959;banco
+Creditiva - Januária - MG;-15.489621;-44.361857;banco
+help! Loja de Crédito;-15.488803;-44.362537;banco
+CrediAmigo do Banco Do Nordeste;-15.489721;-44.359690;banco
+Sicoob Credinor;-15.488160;-44.362618;banco
+Sicoob;-15.481567;-44.366623;banco
+MP Serviços - Caixa aqui - Correspondente Caixa Econômica Federal;-15.486838;-44.360414;banco
+Agibank;-15.490192;-44.362552;banco
+Palácio Loja De Credito;-15.482757;-44.365587;banco
+Fiuza Cred - Januária;-15.489158;-44.361617;banco
+Sarom Negocial - CAIXA AQUI;-15.486928;-44.361663;banco
+S&J Soluções Financeiras;-15.486150;-44.360853;banco
+Crefisa Adobe;-15.489821;-44.361774;banco
+Lojas Carvalho;-15.485404;-44.363849;loja
+Lojão do Kema;-15.485388;-44.364283;loja
+Primar Utilidades;-15.486178;-44.363635;loja
+Carol Store Januária;-15.485541;-44.363777;loja
+JF utilidades;-15.475162;-44.372074;loja
+Loja Barbosa;-15.484842;-44.364360;loja
+Top Calçados;-15.488144;-44.363214;loja
+Lojas Primar;-15.484394;-44.364165;loja
+Gecko Store;-15.485388;-44.364278;loja
+Rede Albatroz;-15.480949;-44.367391;loja
+Loja Zema - Januária;-15.483286;-44.365433;loja
+Av. Mal. Deodoro da Fonseca, n°52 - Lj 2 - Centro;-15.488922;-44.362561;loja
+Raquel Aviamentos;-15.482507;-44.366011;loja
+Km Style Roupas Masculina em Januária;-15.484920;-44.364424;loja
+Casa & Aconchego de Januária;-15.487751;-44.362416;loja
+Ponto Íntimo;-15.482731;-44.364931;loja
+Bianca Ferrero Boutique;-15.488922;-44.362561;loja
+Lojas Carajás;-15.487216;-44.362762;loja
+Brunna Calçados;-15.487502;-44.362788;loja
+BendiCasa Januária;-15.483987;-44.364497;loja
+Ana Shoes Januária;-15.484661;-44.363934;loja
+Para elas do seu jeito ( lingerie, moda praia e sexshop);-15.483643;-44.365170;loja
+MEGA 25;-15.482638;-44.365922;loja
+Baby Kids Januaria;-15.479580;-44.368208;loja
+New Star Calçados Ltda;-15.487792;-44.362365;loja
+Loja Touchiki;-15.484924;-44.365607;loja
+Encantos dos Ser-tão Januária-MG;-15.485296;-44.360144;loja
+Deth Noivas e Modas;-15.482115;-44.367787;loja
+Eletrozema;-15.483264;-44.365465;loja
+SINE JANUARIA MG;-15.487050;-44.360674;loja
+Redenorte Amaro Moveis;-15.486580;-44.364280;loja
+Nunes Store;-15.480609;-44.364296;loja
+Bem Dondoca Lingerie;-15.489074;-44.362798;loja
+encontrointimos;-15.475526;-44.363569;loja
+ORTOMÓVEIS;-15.479734;-44.368075;loja
+Comercial Maciel Ltda;-15.486224;-44.364569;loja
+Casa Madureira Ltda;-15.486512;-44.363090;loja
+Fox Moto peças;-15.479046;-44.368911;motos
+Aguiar Moto Peças;-15.490847;-44.370590;motos
+Galpão das Motos;-15.478304;-44.369499;motos
+Peu Motos;-15.497667;-44.372732;motos
+gene motos;-15.481870;-44.367572;motos
+Gilvom Motos Peças e Serviços;-15.467597;-44.365465;motos
+Eduardo Moto Peças;-15.474769;-44.372338;motos
+MTB MOTOPEÇAS;-15.476200;-44.375796;motos
+Pio Motopeças;-15.480791;-44.367186;motos
+Galego Moto Peças;-15.499061;-44.371999;motos
+Moto peças Alvorada;-15.479419;-44.368324;motos
+ff motos;-15.481023;-44.367682;motos
+Alternativa Moto Peças;-15.474521;-44.351800;motos
+Burracha Motos;-15.477234;-44.366313;motos
+Motojan;-15.478767;-44.369160;motos
+cezinnha motos e preparações;-15.474320;-44.372720;motos
+Lavauto e Moto Peças Avenida;-15.493756;-44.368041;motos
+TR Motos;-15.474470;-44.372139;motos
+Oficina JC Motos;-15.442454;-44.400179;motos
+Erasmo Motos;-15.468030;-44.369112;motos
+Star Motos Yamaha Januária·Link acessado;-15.486012;-44.364979;motos
+Adilson Motos;-15.481438;-44.366967;motos
+Alisson motos;-15.486449;-44.362909;motos
+Pedro Motos e Veículos;-15.482721;-44.365826;motos
+Junior MOTOS;-15.477028;-44.373658;motos
+‍ Auto Peças em Januária - Jordânia Auto Peças Linha Diesel;-15.496599;-44.371164;motos
+Oficina Multimarcas Regis Motos;-15.500167;-44.372926;motos
+Moto Cred;-15.485559;-44.364061;motos
+TIOSAM ESTÉTICA DE MOTO;-15.458633;-44.357718;motos
+Villa Motos;-15.484067;-44.369435;motos
+Oficina Espaço Motos;-15.490437;-44.364288;motos
+Ginu Bike;-15.485890;-44.365273;motos
+W.A Rodas;-15.473412;-44.368918;motos
+Mototaxi opção;-15.481818;-44.366599;motos
+Cida Moto Peças,Tudo pra sua moto você encontra Aqui ️;-15.497269;-44.761737;motos
+Barbearia Pikachu;-15.485372;-44.365494;beleza
+Club da Barba;-15.486560;-44.367956;beleza
+BARBEARIA CARRANCAS;-15.489266;-44.362156;beleza
+Estudio_F_Barbearia;-15.472207;-44.374708;beleza
+BarbeariaSoares;-15.484544;-44.367283;beleza
+Ian Nuns - Barbearia e Visagismo;-15.487380;-44.361550;beleza
+Rafa barber shop;-15.474813;-44.367945;beleza
+Barbearia Novo Visual;-15.479261;-44.368468;beleza
+TetoBarber;-15.490192;-44.362552;beleza
+Ronny Cabeleireiro;-15.483269;-44.366962;beleza
+Barbearia do edy;-15.488122;-44.388951;beleza
+Salão Corte Nobre;-15.484185;-44.355457;beleza
+PACHECO DO CORTE;-15.483841;-44.365136;beleza
+Gutierrez Barbearia;-15.474996;-44.364608;beleza
+Barbearia Fiuza;-15.485538;-44.366925;beleza
+Escola Estadual Olegário Maciel;-15.488840;-44.365570;escola
+Escola Estadual Claudemiro Alves Ferreira;-15.474985;-44.366197;escola
+EE PROFESSOR ONÉSIMO BASTOS;-15.491291;-44.366326;escola
+Ee Professor Onésimo Bastos;-15.481864;-44.360307;escola
+EE Nossa Senhora De Fátima;-15.499163;-44.429324;escola
+Escola Estadual Bias Fortes;-15.489502;-44.363401;escola
+EE Princesa Januária;-15.489812;-44.364882;escola
+Escola Técnica de Januária e Colégio Crescer;-15.487280;-44.359360;escola
+Escola Estadual Pio XII;-15.486522;-44.356388;escola
+Escola Estadual Cônego Ramiro Leite;-15.448043;-44.397365;escola
+Escola MUnicipal Santa Rita;-15.474408;-44.362392;escola
+Escola Estadual Professora Ziná Porto;-15.456119;-44.368263;escola
+ESCOLA URIM;-15.483645;-44.364873;escola
+E.M. escola estadual de boa vista;-15.457736;-44.359174;escola
+Ee Simão Vianna Da Cunha Pereira;-15.492579;-44.377269;escola
+Escola Estadual Felipe Dias Corrêa;-15.474505;-44.379106;escola
+FUCAM - Fundação Educacional Caio Martins - Centro Educacional de Januária - CEJ;-15.474309;-44.356463;escola
+E. M. Santa Rita;-15.481332;-44.359070;escola
+Escola Estadual Faustino Pacheco;-15.560717;-44.481403;escola
+Cemei Joana Porto;-15.488254;-44.385873;escola
+Prédio do Ensino médio/técnico;-15.448213;-44.369039;escola
+Ee Maria Rosa Nunes;-15.476030;-44.366539;escola
+Ee Professor Batistinha;-15.468698;-44.428371;escola
+BETEL COLLEGE;-15.481595;-44.362422;escola
+MUNICIPAL DE EDUCAÇÃO INFANTIL TUPINA MAGALHÃES;-15.481331;-44.359068;escola
+Escola Marista Guadalupe;-15.487967;-44.386427;escola
+E.E. São José;-15.562760;-44.565243;escola
+Centro de Formação de Condutores Nova Era;-15.477647;-44.366736;escola
+APAE de Januária;-15.480063;-44.387726;escola
+Ee Monsenhor João Florisval Montalvão;-15.494595;-44.371019;escola
+Ee Olímpio Arcanjo Salvador;-15.494619;-44.376474;escola
+Centro de Formação de Condutores 4 Rodas;-15.486343;-44.359143;escola
+Autoescola Alta Aprovação;-15.476154;-44.370981;escola
+Cemei – Dulce Tupiná Magalhães;-15.443198;-44.399055;escola
+Escola Estadual Quilombola de Nova Odessa;-15.394683;-44.348546;escola
+Creche e recreação prof Leide;-15.485962;-44.367523;escola
+O Pequeno Davi;-15.480946;-44.359373;escola
+Virtual Montes - Cursos e Treinamentos;-15.486411;-44.364405;escola
+Escola estadual de ensino médio de estiva;-15.267472;-44.277522;escola
+Aulas De Português E Matemática;-15.485618;-44.357939;escola
+Escola Estadual Lindolfo Carlos Ferreira;-15.326036;-44.261550;escola
+Escola Estadual Antônio Fernandes Viana;-15.575876;-44.706130;escola
+Fonte De Arte - Ricardo Alves;-15.480609;-44.364296;escola
+Auto Escola Mirim;-15.491943;-44.368540;escola
+Ee Antônio Correa E Silva;-15.369094;-44.260527;escola
+Professora Sibely Oliveira;-14.409526;-51.316863;escola
+Núcleo de Dança Januária;-15.481974;-44.368160;escola
+DJATRON;-15.483159;-44.370385;escola
+Ee Narciza Das Chagas Santos Pacheco;-15.402828;-44.526740;escola
+Steps - Escola de Idiomas e Habilidades;-15.486255;-44.366187;escola
+Januária;-15.488758;-44.362007;escola
+F Informática Rua José Augusto, centro, Januária MG;-15.490485;-44.367931;escola
+Praça Chico Gato;-15.488450;-44.369129;escola
+E.E Nova Esperança;-15.305624;-44.181434;escola
+Studio de Dança Giselle Dias;-15.483311;-44.365381;escola
+Quero Fazer Cursos EAD Livres;-15.492308;-44.379441;escola
+Povoado Retiro Da Saudade;-15.486853;-44.360331;escola
+Escola Estadual;-15.490051;-44.360803;escola
+Catedral Nossa Senhora das Dores;-15.489221;-44.361894;servico
+Paróquia Sagrada Família;-15.483999;-44.359354;servico
+Igreja Divino Espírito Santo;-15.475459;-44.380434;servico
+Igreja Nossa Senhora Aparecida;-15.491295;-44.371714;servico
+Hospital Municipal de Januária;-15.489195;-44.362283;servico
+Igreja Santo Antônio;-15.477203;-44.368757;servico
+Mitra Diocesana de Januária;-15.489247;-44.360888;servico
+Igreja São Geraldo Magela;-15.482563;-44.379285;servico
+Hospital de Olhos do Norte de Minas;-15.487311;-44.364879;servico
+Igreja Universal do Reino de Deus;-15.485912;-44.364480;servico
+Igreja do Rosário;-15.432909;-44.391746;servico

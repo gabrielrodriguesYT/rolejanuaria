@@ -1,0 +1,70 @@
+# Godot 4 cache, imports e credenciais de export
+.godot/
+export_credentials.cfg
+
+# Builds e saídas de exportação (APK/AAB, Gradle, Android)
+/android/
+/build/
+*.apk
+*.aab
+*.obb
+*.pck
+*.exe
+*.msi
+*.dmg
+*.x86_64
+*.wasm
+
+# Chaves e segredos
+/key/
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+.env.*
+
+# Referências, prints e screenshots (não usados pelo jogo)
+/prints/
+/screens_play/
+/play/
+/example/
+/models/
+
+# Arquivos compactados de origem
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Pesados/gerados dos geradores de mapa
+/tools/osm/*.tif
+/tools/osm/*.npy
+/tools/osm/*.csv.gz
+/tools/osm/*.bin
+/tools/osm/previa.png
+/tools/osm/**/*.bin
+/tools/osm/**/*.npy
+/tools/osm/**/*.csv.gz
+/tools/graphify-out/
+
+# Dependências e caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.gradle/
+.gradle-cache/
+.cache/
+
+# Arquivos temporários/editor/OS
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

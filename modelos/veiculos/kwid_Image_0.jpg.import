@@ -1,0 +1,45 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cg5ppp0kj5q4j"
+path.s3tc="res://.godot/imported/kwid_Image_0.jpg-287f0b7b6fb53202a75fef2abc3f2ac2.s3tc.ctex"
+path.etc2="res://.godot/imported/kwid_Image_0.jpg-287f0b7b6fb53202a75fef2abc3f2ac2.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "e17ae087a427f4e656b20ed298234dab"
+}
+
+[deps]
+
+source_file="res://modelos/veiculos/kwid_Image_0.jpg"
+dest_files=["res://.godot/imported/kwid_Image_0.jpg-287f0b7b6fb53202a75fef2abc3f2ac2.s3tc.ctex", "res://.godot/imported/kwid_Image_0.jpg-287f0b7b6fb53202a75fef2abc3f2ac2.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=256
+detect_3d/compress_to=0

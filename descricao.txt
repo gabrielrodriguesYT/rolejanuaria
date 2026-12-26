@@ -1,0 +1,30 @@
+ROLÊ JANUÁRIA — TEXTOS DA LOJA
+
+=== Descrição curta (até 80 caracteres) ===
+Pilote sua moto pela Januária real, rua por rua, com amigos no Wi‑Fi!
+
+
+=== Descrição completa (até 4000 caracteres) ===
+Rolê Januária é um jogo de moto ambientado em Januária, no Norte de Minas Gerais, criado com um objetivo bem claro: representar a cidade com o máximo de realismo e trazer o máximo de atração e diversão para quem joga. Aqui você não pilota por uma cidade genérica inventada. Você roda pela Januária de verdade, reconstruída em tamanho real, rua por rua, para que cada esquina, cada ladeira e cada fachada sejam reconhecíveis por quem conhece a cidade.
+
+UMA CIDADE INTEIRA PARA EXPLORAR
+O mapa foi montado a partir de dados reais de ruas, construções e relevo, e conferido com imagens de rua para ficar o mais fiel possível. As avenidas, os bairros e os quarteirões estão onde realmente estão, e o terreno acompanha o relevo da cidade, com as subidas íngremes, as descidas fortes e as partes altas e baixas que dão identidade a cada lugar. São mais de mil estabelecimentos com nome na fachada: supermercados, lotéricas, farmácias, academias, açaís, lanchonetes, restaurantes, lojas, escolas e postos de gasolina. Pontos marcantes foram recriados com carinho, como o Terminal Rodoviário, com sua descida e a cobertura por onde dá para passar por baixo, e o campus do IFNMG Januária, com portaria, prédios e ginásio. As casas têm as cores, os telhados, os muros e os portões típicos da região, há árvores onde existem árvores de verdade, e as ruas têm calçadas, canteiros e quebra‑molas. A iluminação é natural, com sol, sombras e céu realistas, e as texturas de asfalto, terra, reboco, tijolo e telha foram escolhidas para lembrar o que você vê ao andar pela cidade.
+
+PILOTAGEM QUE PARECE DE VERDADE
+A moto é inspirada na CG 160, a companheira do dia a dia de tanta gente. A física simula a inclinação nas curvas, a aceleração, a frenagem e as quedas, então é preciso pilotar com atenção nas ladeiras e nas curvas fechadas. Você escolhe entre câmbio automático ou manual: no manual, cada marcha tem seu limite e você sente o corte de giro. Para quem gosta de manobra, dá para empinar no grau, fazer RL, deitar na curva e soltar o superman. Na garagem, você troca o escapamento e muda o ronco da moto, inclusive com um modelo que pipoca no corte. A câmera pode ficar em primeira pessoa, com o painel e o guidão na sua frente, ou em terceira pessoa, girando 360° em volta da moto para ver cada detalhe.
+
+A CIDADE TEM REGRAS
+Nos cruzamentos com semáforo, o sinal funciona de verdade: avançou o vermelho, levou multa de R$ 293,47. Você começa com R$ 1.000 na carteira, então pilote com responsabilidade para não ver seu dinheiro ir embora.
+
+ROLÊ COM OS AMIGOS
+No modo multijogador local, até 10 pessoas jogam juntas na mesma rede Wi‑Fi, sem precisar de internet. Um jogador cria a partida, os outros entram, e todo mundo roda junto pelo mapa de Januária, cada um identificado pelo número da ordem de chegada. É só juntar a turma, combinar o ponto de encontro e sair para o rolê.
+
+DO SEU JEITO
+Os controles se adaptam a você: use joystick ou setas na tela, com botões próprios para grau e RL, e ajuste o câmbio nas opções.
+
+E VEM MAIS POR AÍ
+O jogo continua crescendo. Estão nos planos o trânsito pelas ruas da cidade, corridas de mototáxi e missões para ganhar dinheiro, e uma loja para comprar escapamentos e outros itens.
+
+Rolê Januária nasceu como um projeto de artes no IFNMG – Campus Januária, feito com dedicação para mostrar a cidade do jeito que ela é. Se você é de Januária, vai se sentir em casa e reconhecer os lugares por onde passa todos os dias. Se não é, aproveite para conhecer a cidade em cima de duas rodas. Baixe, suba na moto e venha dar um rolê!
+
+Dados de mapa: © colaboradores do OpenStreetMap (ODbL), Microsoft Building Footprints (ODbL), Copernicus DEM, ESA WorldCover e Overture Maps.

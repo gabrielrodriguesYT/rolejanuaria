@@ -1,0 +1,9 @@
+# Render (plano grátis): dorme sem ninguém e acorda sozinho no primeiro acesso (uns 30-60 s).
+services:
+  - type: web
+    name: rolejanuaria
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /salas

@@ -1,0 +1,23 @@
+Logos das placas das lojas (scripts/logos.gd).
+
+Do Wikimedia Commons (marcadas como domínio público, baixadas em 20/11/2026, miniatura de 960 px):
+  ale.png          File:AleSat Combustíveis.svg
+  bb.png           File:Banco do Brasil logo.svg
+  bh.png           File:Logo supermercado bh.png
+  boticario.png    File:Logotipo do O Boticário.svg
+  bradesco.png     File:Banco Bradesco logo (horizontal).png
+  cacaushow.png    File:Logotipo da Cacau Show (2016).svg
+  caixa.png        File:Caixa Econômica Federal logo 1997.svg
+  ipiranga.png     File:Ipiranga logo (2023).svg
+  itau.png         File:Banco Itaú logo.svg
+  loterias.png     File:Loterias Caixa logo 2017.svg
+  paguemenos.png   File:Logotipo da Pague Menos.svg
+  petrobras.png    File:Petrobras horizontal logo.svg
+  shell.png        File:Shell 1994 wordmark.svg
+  sicoob.png       File:Logotipo do Sicoob.svg
+  vivo.png         File:Vivo (Brazil) logo.svg
+
+Redesenhadas a partir das fotos das fachadas no Google Maps (tools/logos_locais.py):
+  bompreco, amora, barra, elite, martminas, ultrapopular, zema, americanas
+
+As marcas continuam sendo de seus donos (domínio público do desenho não libera o uso da marca).

@@ -1,0 +1,9 @@
+{
+  "name": "rolejanuaria-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lista de salas e repasse do multijogador online do Rolê Januária",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

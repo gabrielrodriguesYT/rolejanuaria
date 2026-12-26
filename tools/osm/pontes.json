@@ -1,0 +1,102 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-18T00:29:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 128008119,
+  "bounds": {
+    "minlat": -15.5974572,
+    "minlon": -44.3944859,
+    "maxlat": -15.5889059,
+    "maxlon": -44.3901609
+  },
+  "nodes": [
+    1415571758,
+    7892687536,
+    7892687535,
+    7867103207,
+    7892687537,
+    7867103208,
+    353133875
+  ],
+  "geometry": [
+    { "lat": -15.5889059, "lon": -44.3944859 },
+    { "lat": -15.5901731, "lon": -44.3938167 },
+    { "lat": -15.5921198, "lon": -44.3928525 },
+    { "lat": -15.5954473, "lon": -44.3911976 },
+    { "lat": -15.5962198, "lon": -44.3907872 },
+    { "lat": -15.5965892, "lon": -44.3906048 },
+    { "lat": -15.5974572, "lon": -44.3901609 }
+  ],
+  "tags": {
+    "IBGE:CD_ADMINIS": "federal",
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Ponte sobre o Rio São Francisco BR-135",
+    "ref": "BR-135;MG-135",
+    "source": "IBGE",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 796870042,
+  "bounds": {
+    "minlat": -15.4327691,
+    "minlon": -44.3154399,
+    "maxlat": -15.4327080,
+    "maxlon": -44.3153812
+  },
+  "nodes": [
+    7452507998,
+    7452472216
+  ],
+  "geometry": [
+    { "lat": -15.4327691, "lon": -44.3153812 },
+    { "lat": -15.4327080, "lon": -44.3154399 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "unclassified",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 801606985,
+  "bounds": {
+    "minlat": -15.5667379,
+    "minlon": -44.4016615,
+    "maxlat": -15.5660680,
+    "maxlon": -44.4014174
+  },
+  "nodes": [
+    7497723809,
+    7497723808
+  ],
+  "geometry": [
+    { "lat": -15.5660680, "lon": -44.4016615 },
+    { "lat": -15.5667379, "lon": -44.4014174 }
+  ],
+  "tags": {
+    "IBGE:CD_ADMINIS": "federal",
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "80",
+    "ref": "BR-135",
+    "source": "IBGE",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

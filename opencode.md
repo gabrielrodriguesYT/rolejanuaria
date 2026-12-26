@@ -1,0 +1,61 @@
+# opencode.md — Contexto e regras deste projeto
+
+## Regras obrigatórias (ler antes de qualquer ação)
+- NÃO escrever, editar, mover ou apagar nenhum arquivo do projeto sem permissão explícita do usuário.
+- Antes de qualquer alteração permitida, fazer backup do arquivo original (preferencialmente fora do projeto, em `/tmp/opencode/backups/jogonorte/`, com data no nome).
+- Não rodar comandos destrutivos, não commitar, não fazer push e não rodar `git init` sem pedido explícito.
+- Não mexer nas pastas pesadas/ignoradas (`build/`, `android/`, `example/`, `models/`, `prints/`, `screens_play/`, `key/`, `.godot/`) nem no `tools/osm/` além do necessário.
+- Sempre informar ao usuário o que foi feito e onde está o backup.
+
+## Estado atual (2026-12-25)
+- Etapa autorizada: apenas analisar o projeto e criar `opencode.md` e atualizar `.gitignore`.
+- Nenhum outro arquivo do projeto foi modificado.
+- Backup do `.gitignore` anterior: `/tmp/opencode/backups/jogonorte/.gitignore.2026-12-25.bak`.
+- O diretório ainda não era um repositório Git no momento da análise (`git init` não foi executado).
+
+## Visão geral do projeto
+- **Jogo:** Rolê Januária — jogo de moto/grau ambientado em Januária-MG, com mapa baseado em dados reais (OSM, Microsoft Building Footprints, Copernicus DEM, ESA WorldCover, Overture Maps).
+- **Engine:** Godot 4.7 (Mobile), GDScript. `project.godot` define dois autoloads: `Carregamento` (`cenas/carregamento.tscn`) e `Rede` (`scripts/rede.gd`).
+- **Cenas principais:** `cenas/main_menu.tscn`, `carregamento.tscn`, `jogo.scn` (cena principal gerada), `moto.scn`, `garagem.tscn`, `opcoes.tscn`, `multijogador.tscn`, `creditos.tscn`.
+- **Scripts centrais:** `scripts/moto.gd` (física/pilotagem/grau, ~117 KB), `scripts/mapa.gd` (~85 KB), `scripts/mapa_tela.gd`, `scripts/casa.gd`, `scripts/transito.gd`, `scripts/trabalhos.gd`, `scripts/jogo.gd`, `scripts/policia.gd`, `scripts/campus_if.gd`, `scripts/marcos.gd`, `scripts/edificios.gd`, `scripts/corrida.gd`, `scripts/multijogador.gd`, `scripts/rede.gd`, `scripts/garagem.gd`, `scripts/opcoes.gd`, `scripts/piloto.gd`, `scripts/pessoa.gd`, `scripts/a_pe.gd`, `scripts/carteira.gd`, `scripts/gasolina.gd`, entre outros.
+- **Menu raiz:** `main_menu.gd` na raiz do projeto.
+- **Multijogador:** LAN/Wi-Fi local (`scripts/rede.gd`, `scripts/multijogador.gd`, `scripts/rede_online.gd`) e servidor online Node.js em `servidor/` (`server.js`, sem dependências, `node server.js`, variáveis `NOME`, `SENHA`, `MAX`, `CIDADE`, `PORT`; deploy via Render em `render.yaml`).
+
+## Estrutura de pastas (o que é o quê)
+- `cenas/` — cenas do jogo (inclui `moto.scn` ~6,5 MB e `jogo.scn`).
+- `scripts/` — código GDScript do jogo.
+- `shaders/` — shaders (`agua`, `parede`, `terreno`, `vento`).
+- `sons/` — áudios do jogo (`.ogg`, `.wav`).
+- `texturas/` — texturas (~16 MB).
+- `dados/` — dados do mapa por cidade (`januaria/`, `bonito/`, `maria/`), logos e ícones (~45 MB).
+- `modelos/` — modelos 3D **usados pelo jogo** (motos, carros, veículos, pessoas, piloto, armas, `cg160.glb`), ~203 MB. **Manter no Git.**
+- `identidade/` — fontes, tema (`tema.tres`), imagens de UI (~3,4 MB).
+- `addons/virtual_joystick_DX/` — plugin de joystick virtual.
+- `servidor/` — servidor online Node.js + deploy Render.
+- `tools/` — scripts Python/Blender e ferramentas Godot para gerar modelos, sons, mapas, ícones e tema. `tools/graphify-out/` é gerado e ignorado; em `tools/osm/` ficam dados pesados de origem (ignorados por extensão).
+- `project.godot`, `export_presets.cfg`, `main_menu.gd`, `icon.svg`, ícones/banners e `descricao.txt` — arquivos de projeto e metadados da loja.
+
+## Pastas pesadas / não versionar (já no `.gitignore`)
+- `.godot/` (~1,9 GB) — cache/imports/credenciais do Godot.
+- `android/` (~2,5 GB) — projeto Gradle/build Android gerado.
+- `example/` (~1,1 GB) — referências e material de apoio, excluído do export.
+- `build/` (~746 MB) — APKs/AABs exportados.
+- `models/` (~356 MB) — biblioteca de modelos de origem/referência, excluída do export.
+- `prints/` (~239 MB) — screenshots de desenvolvimento (já tem `.gdignore`).
+- `screens_play/` (~6,9 MB) e `play/` (~3,5 MB) — imagens/screenshots de divulgação.
+- `key/` — keystore de release (`godot_release.keystore`) — segredo, não versionar.
+- `tools/osm/` — apenas os dados pesados (`.tif`, `.npy`, `.csv.gz`, `.bin`, `previa.png`); scripts e JSONs leves podem ser versionados.
+- `*.zip`, `*.rar`, binários de export e caches (`__pycache__`, `node_modules`, `.gradle`, logs temporários).
+
+## Exportação Android (referência em `export_presets.cfg`)
+- Preset `Android`, pacote `com.rcleap.jornadajan`, nome `Rolê Januária`, versão `1.0` (code 7).
+- `export_path="build/jogonorte32.aab"`, Gradle build ativado, `arm64-v8a` apenas.
+- `exclude_filter="example/*, models/*, tools/osm/*, logo_512.png, banner_1024x500.png"`.
+- Permissões relevantes: `internet`, `access_network_state`, `access_wifi_state`, `change_wifi_multicast_state`.
+- Credenciais de export ficam em `.godot/export_credentials.cfg` (ignorado) e a keystore em `key/` (ignorada).
+
+## Observações importantes
+- `teste.gd` contém flags de teste `MOTOS_GRATIS := true` e `PISTOLA_GRATIS := true`; o próprio arquivo avisa que devem ser `false` antes de publicar na Play Store.
+- `descricao.txt` contém os textos de loja do jogo.
+- `build/` já tem exports antigos (`jogonorte3.apk`, `jogonorte3.aab`, `jogonorte32.aab`); não apagar sem permissão.
+- O Godot precisa reimportar assets ao abrir se `.godot/` for removido (demora e consome espaço).

@@ -34,13 +34,16 @@ const FLAG_CONSTRUIDO := 16
 const FLAG_AREIA := 32
 const FLAG_AUTODROMO := 64
 const FLAG_FORA := 128 # fora da área de jogo: parede invisível
-# cores de parede como as das ruas de Januária (Street View): muito branco, creme, bege e tons pastel apagados
-const CORES_CASA := [Color(0.92, 0.91, 0.88), Color(0.91, 0.86, 0.74), Color(0.84, 0.77, 0.66), Color(0.93, 0.85, 0.6),
-	Color(0.92, 0.75, 0.63), Color(0.74, 0.8, 0.71), Color(0.72, 0.79, 0.84), Color(0.79, 0.79, 0.77), Color(0.86, 0.7, 0.67),
-	Color(0.83, 0.68, 0.45), Color(0.75, 0.5, 0.4), Color(0.95, 0.95, 0.93)]
+# cores de parede das ruas de Januária, com mais variedade e saturação (estilo low-poly/Projeto Grau 2):
+# branco, creme, bege, terracota, salmão, verde-água, azul-claro, lilás, rosa e amarelo-ocre
+const CORES_CASA := [Color(0.95, 0.93, 0.88), Color(0.93, 0.82, 0.62), Color(0.84, 0.68, 0.5), Color(0.95, 0.72, 0.42),
+	Color(0.9, 0.52, 0.4), Color(0.5, 0.72, 0.57), Color(0.48, 0.68, 0.84), Color(0.68, 0.6, 0.8), Color(0.9, 0.55, 0.63),
+	Color(0.86, 0.58, 0.3), Color(0.6, 0.44, 0.35), Color(0.96, 0.94, 0.9), Color(0.3, 0.62, 0.64), Color(0.93, 0.78, 0.26),
+	Color(0.74, 0.38, 0.33)]
 const CORES_IF := [Color(0.89, 0.63, 0.51), Color(0.86, 0.6, 0.5), Color(0.9, 0.68, 0.55), Color(0.94, 0.92, 0.86)] # salmão (fotos do campus), creme
 const CORES_TELHA := [Color(1.0, 1.0, 1.0), Color(0.92, 0.88, 0.85), Color(0.8, 0.76, 0.74), Color(0.7, 0.68, 0.66)] # tom em cima da telha de foto (nova e encardida)
-const CORES_TOLDO := [Color(0.85, 0.15, 0.12), Color(0.1, 0.35, 0.75), Color(0.95, 0.75, 0.1), Color(0.1, 0.55, 0.3), Color(0.9, 0.45, 0.1)]
+const CORES_TOLDO := [Color(0.88, 0.14, 0.11), Color(0.08, 0.34, 0.8), Color(0.98, 0.77, 0.08), Color(0.08, 0.58, 0.3), Color(0.94, 0.45, 0.08),
+	Color(0.46, 0.2, 0.72), Color(0.04, 0.62, 0.64), Color(0.9, 0.28, 0.5)]
 # plantas: [malhas (variações), malhas de longe, por km² onde a chance é 1, chance na cidade (quintais), em praça/gramado,
 #   alcance, troca de LOD, sombra, raio do tronco, sub-bloco, chance por classe do ESA WorldCover (vegetacao.bin),
 #   e (opcional) escala
@@ -111,6 +114,9 @@ var _ruido := FastNoiseLite.new()
 var _raio := RAIO
 var _raio_casas := 750.0
 var _mato := 1.0 # Opções > Árvores e mato
+var _alcance_vias := 900.0 # alcance das malhas de vias (menor no preset baixo)
+var _alcance_rua_props := 430.0 # alcance do mobiliário urbano (postes, fios, faixas)
+var _alcance_letreiros := 105.0 # alcance dos nomes das lojas (Label3D)
 var _if_poly := PackedVector2Array() # contorno do campus do IF
 var anexo := {} # a estrada: pasta, origem e metros por pixel das imagens dela (minimapa, mapa grande)
 var _pedacos := {} # Vector2i(pedaço) -> [relevo, flags, vegetação] de T x T células fora da grade principal (a estrada)
@@ -133,9 +139,13 @@ var mat_agua: ShaderMaterial
 func _ready() -> void:
 	var opcoes := preload("res://scripts/opcoes.gd")
 	var distancia := opcoes.valor("distancia") # perto/média: monta menos em volta (a neblina fecha antes em scripts/jogo.gd)
-	_raio = {perto = 400.0, media = 650.0, longe = RAIO}[distancia]
-	_raio_casas = {perto = 300.0, media = 480.0, longe = 750.0}[distancia]
-	_mato = 0.4 if opcoes.valor("vegetacao") == "pouca" else 1.0
+	_raio = {perto = 300.0, media = 650.0, longe = RAIO}[distancia]
+	_raio_casas = {perto = 250.0, media = 480.0, longe = 750.0}[distancia]
+	var _graf := opcoes.graficos()
+	_mato = 0.2 if _graf < 1 else (0.4 if opcoes.valor("vegetacao") == "pouca" else 1.0)
+	_alcance_vias = 600.0 if _graf < 1 else 900.0
+	_alcance_rua_props = 300.0 if _graf < 1 else 430.0
+	_alcance_letreiros = 80.0 if _graf < 1 else 105.0
 	_ruido.frequency = 0.04
 	if regiao == "" or get_node("/root/Rede").ativo: # multijogador: todo mundo na cidade da sala
 		regiao = get_node("/root/Rede").cidade if get_node("/root/Rede").ativo else regiao_salva()
@@ -966,6 +976,111 @@ func _cor_chao(gi: int, gj: int, f: int) -> Color:
 
 # ---------- vias, calçadas, faixas, zebras e ponte ----------
 
+# Mobiliário urbano leve, tudo em duas malhas por bloco: postes de luz com faixas coloridas nas avenidas e
+# postes de energia com fios. Dá densidade de rua sem modelo pesado nem luz dinâmica (só geografia e cor).
+func _poste_luz(m: Malha, base: Vector3, para_rua: Vector3, dir: Vector3, tipo: int, semente: int) -> void:
+	var aco := Color(0.33, 0.36, 0.39).srgb_to_linear()
+	var escuro := Color(0.14, 0.15, 0.17).srgb_to_linear()
+	var quente := Color(1.0, 0.9, 0.68).srgb_to_linear()
+	var h := 6.2
+	m.caixa(base + Vector3.UP * (0.15 + h * 0.5), Vector3(0.065, h * 0.5, 0.065), 0.0, aco)
+	m.caixa(base + Vector3.UP * 0.3, Vector3(0.14, 0.3, 0.14), 0.0, escuro)
+	var braco := atan2(para_rua.x, para_rua.z)
+	m.caixa(base + Vector3.UP * (h + 0.02) + para_rua * 0.7, Vector3(0.04, 0.045, 0.73), braco, aco)
+	var ponta := base + Vector3.UP * (h - 0.08) + para_rua * 1.36
+	m.caixa(ponta + Vector3.UP * 0.1, Vector3(0.16, 0.06, 0.22), braco, escuro)
+	m.caixa(ponta - Vector3.UP * 0.02, Vector3(0.12, 0.04, 0.17), braco, quente)
+	if tipo == Via.AVENIDA or absi(semente * 7) % 3 == 0: # faixa de rua pendurada no poste
+		var lateral := Vector3(dir.z, 0, -dir.x)
+		var c := base + Vector3.UP * 4.0 + lateral * 0.4
+		var cor: Color = CORES_TOLDO[absi(semente) % CORES_TOLDO.size()].srgb_to_linear()
+		m.quad(c - lateral * 0.32 - Vector3.UP * 0.8, c + lateral * 0.32 - Vector3.UP * 0.8,
+			c + lateral * 0.32 + Vector3.UP * 0.8, c - lateral * 0.32 + Vector3.UP * 0.8, dir, cor)
+		m.caixa(c + Vector3.UP * 0.84, Vector3(0.35, 0.03, 0.03), atan2(lateral.x, lateral.z), escuro)
+		m.caixa(c - Vector3.UP * 0.84, Vector3(0.35, 0.03, 0.03), atan2(lateral.x, lateral.z), escuro)
+
+
+func _poste_energia(m: Malha, base: Vector3, lado: Vector3, semente: int) -> void:
+	var madeira := Color(0.36, 0.29, 0.22).srgb_to_linear()
+	var escuro := Color(0.19, 0.17, 0.16).srgb_to_linear()
+	var h := 7.4
+	m.caixa(base + Vector3.UP * (h * 0.5), Vector3(0.1, h * 0.5, 0.1), 0.0, madeira)
+	var giro := atan2(lado.x, lado.z)
+	m.caixa(base + Vector3.UP * (h - 0.75), Vector3(0.065, 0.065, 0.95), giro, escuro)
+	for off: float in [-0.8, 0.0, 0.8]:
+		m.caixa(base + Vector3.UP * (h - 0.56) + lado * off, Vector3(0.045, 0.1, 0.045), 0.0, Color(0.78, 0.8, 0.76).srgb_to_linear())
+	if semente % 4 == 0: # transformador em alguns postes
+		m.caixa(base + Vector3.UP * (h - 2.3) + lado * 0.24, Vector3(0.25, 0.36, 0.22), giro, Color(0.46, 0.5, 0.5).srgb_to_linear())
+
+
+func _fio(m: Malha, a: Vector3, c: Vector3, queda: float, cor: Color) -> void:
+	var antes := a
+	for i in range(1, 6):
+		var t := float(i) / 5.0
+		var p := a.lerp(c, t) - Vector3.UP * (queda * 4.0 * t * (1.0 - t))
+		var d := p - antes
+		if d.length_squared() > 0.00001:
+			var dn := d.normalized()
+			var h := Vector3(dn.z, 0.0, -dn.x).normalized() * 0.022
+			var v := dn.cross(h).normalized() * 0.022
+			if v.y < 0.0:
+				v = -v
+			m.quad(antes - h, p - h, p + h, antes + h, v, cor)
+			m.quad(antes - v, p - v, p + v, antes + v, h, cor)
+		antes = p
+
+
+func _mobiliario(m: Malha, k: int, a: Vector3, c: Vector3, ha: float, hb: float, lado: Vector3, meia: float, tipo: int) -> void:
+	var comp := Vector2(c.x - a.x, c.z - a.z).length()
+	if comp < 2.0:
+		return
+	var dir := Vector3(c.x - a.x, 0.0, c.z - a.z).normalized()
+	# direção canônica: o mesmo sentido nos dois sentidos da via e em cada trecho, pra espaçar os postes sem emenda
+	var canon := dir if (dir.x > 0.001 or (absf(dir.x) <= 0.001 and dir.z >= 0.0)) else -dir
+	var perp := Vector3(canon.z, 0.0, -canon.x)
+	var flat := Vector3(a.x, 0.0, a.z)
+	var u0 := canon.dot(flat)
+	var chave := absi(int(round(perp.dot(flat) * 2.0))) # identifica a rua (mesma linha nos dois lados)
+	var base := func(u: float, s: float, off: float) -> Vector3:
+		var p := flat + canon * (u - u0)
+		var t := clampf((p - flat).dot(dir) / comp, 0.0, 1.0)
+		return Vector3(p.x, lerpf(ha, hb, t) + 0.15, p.z) + perp * s * (meia + off)
+	var livre := func(p: Vector3, s: float) -> bool: # a calçada existe inteira nesse ponto (fora de cruzamento)
+		var beira := p + perp * s * (CALCADA - 0.65)
+		return via_em(beira.x, beira.z) < 0
+	var no_asfalto := func(p: Vector3, s: float) -> bool:
+		var q := p - perp * s * (meia - 0.5)
+		return via_em(q.x, q.z) >= 0
+	# postes de luz: a cada ~34 m, alternando os lados; a fase vem da rua, então continua no trecho seguinte
+	var passo := 34.0
+	var fase := float((chave * 17 + 5) % int(passo))
+	for i in range(ceili((u0 + 5.0 - fase) / passo), floori((u0 + comp - 5.0 - fase) / passo) + 1):
+		var u := fase + i * passo
+		var s := 1.0 if posmod(i, 2) == 0 else -1.0
+		var b: Vector3 = base.call(u, s, 0.55)
+		if livre.call(b, s):
+			_poste_luz(m, b, -perp * s, canon, tipo, i + k)
+	# postes de energia: a cada ~31 m, sempre no mesmo lado da rua, com três fios até o poste anterior
+	var s_fixo := 1.0 if (chave * 7 + 3) % 2 == 0 else -1.0
+	var passo_p := 31.0
+	var fase_p := float((chave * 29 + 11) % int(passo_p))
+	var cor_fio := Color(0.13, 0.14, 0.15).srgb_to_linear()
+	for i in range(ceili((u0 + 4.0 - fase_p) / passo_p), floori((u0 + comp - 4.0 - fase_p) / passo_p) + 1):
+		var u := fase_p + i * passo_p
+		var b: Vector3 = base.call(u, s_fixo, 0.42)
+		if not livre.call(b, s_fixo):
+			continue
+		_poste_energia(m, b, perp * s_fixo, i + k)
+		var up := u - passo_p
+		var pflat := flat + canon * (up - u0)
+		var t := clampf((pflat - flat).dot(dir) / comp, 0.0, 1.0)
+		var antes := Vector3(pflat.x, lerpf(ha, hb, t) + 0.15, pflat.z) + perp * s_fixo * (meia + 0.42)
+		if livre.call(antes, s_fixo) and no_asfalto.call(antes, s_fixo):
+			for off_f: float in [-0.8, 0.0, 0.8]:
+				_fio(m, antes + Vector3.UP * 6.9 + perp * s_fixo * off_f,
+					b + Vector3.UP * 6.9 + perp * s_fixo * off_f, 0.85 + 0.12 * absf(off_f), cor_fio)
+
+
 func _vias(b: Vector2i, no: Node3D) -> void:
 	var asfalto := Malha.new()
 	var terra := Malha.new()
@@ -973,6 +1088,7 @@ func _vias(b: Vector2i, no: Node3D) -> void:
 	var concreto := Malha.new() # meio-fio e ponte
 	var calcadas := Malha.new()
 	var m := Malha.new() # tinta: faixas e zebras
+	var rua := Malha.new() # postes de luz, placas de rua penduradas e postes de energia
 	for k in _bloco_vias.get(b, []):
 		var o: int = k * CV
 		var tipo := int(vias[o + 7])
@@ -1028,6 +1144,7 @@ func _vias(b: Vector2i, no: Node3D) -> void:
 							_faixa(m, a, c, lado, s * (meia + 0.6), 1.2, t0, t1, vermelho if z % 2 == 0 else branco, 0.03)
 				# a largada (quadriculado e pórtico) fica na frente da arquibancada: scripts/marcos.gd
 		if tipo in [Via.AVENIDA, Via.RUA, Via.RUA_PEDRA] and _flag(a.x, a.z) & FLAG_URBANO: # calçada com meio-fio
+			_mobiliario(rua, k, a, c, ha, hb, lado, meia, tipo)
 			# em pedaços de até 2 m: o pedaço que cai em cima de outra rua (cruzamento, rua que chega do lado) não sai
 			# cada frente de lote (~8 m) com o piso do dono: concreto cinza, cimento bege, cerâmica vermelha ou cimento escuro
 			var tons := [Color(0.72, 0.74, 0.78), Color(0.72, 0.74, 0.78), Color(0.66, 0.67, 0.7), Color(0.86, 0.81, 0.72), Color(0.74, 0.56, 0.5), Color(0.58, 0.58, 0.6)]
@@ -1088,7 +1205,10 @@ func _vias(b: Vector2i, no: Node3D) -> void:
 	concreto.gravar(mesh, mat_concreto)
 	calcadas.gravar(mesh, mat_calcada)
 	m.gravar(mesh, mat_tinta)
-	_malha(no, "Vias", mesh, 900.0, false)
+	_malha(no, "Vias", mesh, _alcance_vias, false)
+	var malha_rua := ArrayMesh.new()
+	rua.gravar(malha_rua, mat_telhado)
+	_malha(no, "RuaProps", malha_rua, _alcance_rua_props, true)
 
 
 ## Quebra-molas: lombada de asfalto no perfil de _lombada() com faixas amarelas pintadas em cima.
@@ -1577,12 +1697,13 @@ func _letreiros(no: Node3D) -> void:
 		r.font_size = l[3]
 		r.pixel_size = 0.01
 		r.modulate = l[4]
-		r.outline_size = 0
+		r.outline_size = 4 # contorno escuro: nome da loja legível contra fachada clara e céu
+		r.outline_modulate = Color(0.05, 0.05, 0.06, 0.7)
 		r.double_sided = false
 		r.alpha_cut = Label3D.ALPHA_CUT_DISCARD
 		r.position = l[0]
 		r.rotation.y = l[1]
-		r.visibility_range_end = 160.0
+		r.visibility_range_end = _alcance_letreiros
 		no.add_child(r)
 
 
@@ -1756,10 +1877,13 @@ func _plantas(b: Vector2i, no: Node3D) -> Array:
 		perto.transform_format = MultiMesh.TRANSFORM_3D
 		perto.mesh = plantas[nome]
 		perto.instance_count = extras[nome].size()
+		var longe := MultiMesh.new() # novo, não duplicate(): o buffer do perto tem outro mesh/tamanho e o Godot recusava
+		longe.transform_format = MultiMesh.TRANSFORM_3D
+		longe.mesh = plantas.get(nome + "_longe", plantas[nome])
+		longe.instance_count = extras[nome].size()
 		for i in extras[nome].size():
 			perto.set_instance_transform(i, extras[nome][i])
-		var longe: MultiMesh = perto.duplicate()
-		longe.mesh = plantas.get(nome + "_longe", plantas[nome])
+			longe.set_instance_transform(i, extras[nome][i])
 		for par in [[perto, 0.0, 180.0, true], [longe, 180.0, 650.0, false]]:
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = par[0]
@@ -1831,7 +1955,6 @@ func _materiais() -> void:
 	mat_telhado.vertex_color_use_as_albedo = true
 	mat_telhado.roughness = 0.8
 	mat_telhado.cull_mode = BaseMaterial3D.CULL_DISABLED
-
 	var ondas := NoiseTexture2D.new()
 	ondas.width = 256
 	ondas.height = 256
@@ -1855,5 +1978,5 @@ func _foto(nome: String, escala: float, com_rugosidade := false) -> StandardMate
 		m.roughness_texture = load("res://texturas/%s/rugosidade.jpg" % nome)
 	m.roughness = 1.0 if com_rugosidade else 0.9
 	m.uv1_scale = Vector3(escala, escala, 1.0)
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if OS.has_feature("mobile") else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	return m

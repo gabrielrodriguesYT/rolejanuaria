@@ -355,11 +355,12 @@ func _antes_da_parede(de: Vector3, para: Vector3) -> Vector3:
 	return para
 
 
-## Arrastar o dedo na metade direita da tela (o analógico fica na esquerda) ou o mouse com o botão direito: gira a
-## câmera; com a pistola, vira o corpo e mira pra cima/baixo.
+## Arrastar o dedo na metade direita da tela (o analógico fica na esquerda) gira a câmera; no PC o mouse preso gira
+## a câmera (com o cursor solto, o botão direito arrastando). Com a pistola, vira o corpo e mira pra cima/baixo.
 func _unhandled_input(evento: InputEvent) -> void:
 	var arrasto := Vector2.ZERO
 	var tela := get_viewport().get_visible_rect().size
+	var mouse_preso := not OS.has_feature("mobile") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	if evento is InputEventScreenTouch:
 		if evento.pressed and evento.position.x > tela.x * 0.4:
 			_dedos[evento.index] = true
@@ -367,7 +368,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 			_dedos.erase(evento.index)
 	if evento is InputEventScreenDrag and _dedos.has(evento.index):
 		arrasto = evento.relative
-	elif evento is InputEventMouseMotion and evento.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+	elif evento is InputEventMouseMotion and (mouse_preso or evento.button_mask & MOUSE_BUTTON_MASK_RIGHT):
 		arrasto = evento.relative
 	if arrasto == Vector2.ZERO:
 		return

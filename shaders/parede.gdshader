@@ -7,11 +7,11 @@ shader_type spatial;
 // 6 galpão, 7 ginásio do IF, 8 prédio de salas do IF (2 andares), 9 prédio branco de faixa vermelha do IF.
 // Nos estilos 7, 8 e 9 a semente (UV2.y) é a altura da parede, pra faixa de cima.
 
-uniform sampler2D reboco_cor : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D reboco_cor : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D reboco_normal : hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D tijolo_cor : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tijolo_cor : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tijolo_normal : hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D chapisco_cor : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D chapisco_cor : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D chapisco_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D madeira_cor : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D aco_cor : source_color, filter_linear_mipmap, repeat_enable;

@@ -97,7 +97,11 @@ func montar(m: Node3D, jogador: Node3D, os_sinais: Node, os_outros: Dictionary) 
 		_maximo = [9, 6, 3]
 		_sons_max = 3
 		_raio_sombra = 20.0
-	for nome in CARROS + MOTOS + ["africa"]:
+	# No "pouco" (celular fraco) carrega só alguns modelos: menos textura na memória, abertura e recarregamentos mais rápidos.
+	var leves: Array = CARROS + MOTOS + ["africa"]
+	if quanto == "pouco":
+		leves = ["uno", "gol", "strada", "kwid", "cg160", "titan", "bros", "scooter"]
+	for nome: String in leves:
 		var arquivo: String = PASTA + nome + ".glb"
 		if not ResourceLoader.exists(arquivo) or nome in PESADOS:
 			continue # só os modelos leves e simples: os da garagem (~60 mil triângulos e dezenas de texturas cada) travam o celular

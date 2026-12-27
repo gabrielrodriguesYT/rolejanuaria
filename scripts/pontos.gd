@@ -4,6 +4,8 @@ extends Node
 ## no total. Cair antes disso perde tudo o que estava em jogo. Andar acima de 110 km/h dá pontos garantidos.
 ## O recorde fica salvo no aparelho.
 
+const Estilo := preload("res://scripts/estilo.gd")
+
 const JANELA := 2.5
 const COMBO_MAX := 8
 const VALORES := {joelho = 40.0, grau = 50.0, rl = 70.0, superman = 25.0}
@@ -20,6 +22,8 @@ var _feitas := {} # manobras que já entraram neste combo
 var _sem_manobra := 0.0
 var _aviso := ""
 var _tempo_aviso := 0.0
+var _cor_placar := Color.TRANSPARENT
+var _cor_mensagem := Color.TRANSPARENT
 
 @onready var moto: Node3D = $"../Moto"
 @onready var placar: Label = $"../HUD/Pontos"
@@ -65,21 +69,34 @@ func _process(delta: float) -> void:
 	recorde = maxi(recorde, int(total))
 
 	placar.text = "%d pts\nRecorde: %d" % [total, recorde]
+	var cor_msg := Estilo.TEXTO
 	if moto.caido:
 		mensagem.text = _aviso if _tempo_aviso > 0.0 else "CAIU! Voltando pra estrada..."
+		cor_msg = Estilo.ALERTA
 	elif moto.aviso_ligar > 0.0:
 		mensagem.text = AVISO_LIGAR
+		cor_msg = Estilo.AMARELO
 	elif _em_jogo > 0.0:
 		var nomes := []
 		for a in ativas:
 			nomes.append(NOMES[a] + (" %d m" % moto.grau_metros if a == "grau" else ""))
 		mensagem.text = "%s  x%d  +%d" % [" + ".join(nomes) if not nomes.is_empty() else "...", _combo, _em_jogo]
+		cor_msg = Estilo.LARANJA if _combo > 1 else Estilo.AMARELO
 	elif moto.risco > 0.3:
 		mensagem.text = "CUIDADO!"
+		cor_msg = Estilo.ALERTA
 	elif _tempo_aviso > 0.0:
 		mensagem.text = _aviso
+		cor_msg = Estilo.AMARELO
 	else:
 		mensagem.text = ""
+	var cor_placar := Estilo.AMARELO if _combo > 1 else Estilo.TEXTO
+	if cor_placar != _cor_placar:
+		_cor_placar = cor_placar
+		placar.add_theme_color_override("font_color", cor_placar)
+	if cor_msg != _cor_mensagem:
+		_cor_mensagem = cor_msg
+		mensagem.add_theme_color_override("font_color", cor_msg)
 
 
 func _zerar_combo() -> void:

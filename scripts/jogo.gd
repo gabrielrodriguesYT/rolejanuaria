@@ -2,32 +2,69 @@ extends Node3D
 ## Cena do jogo: liga a moto no mapa de Januária (scripts/mapa.gd) e os semáforos (scripts/sinais.gd), escolhe os
 ## controles da tela pelas opções (scripts/opcoes.gd) e mostra o velocímetro em 3ª pessoa (pontos em scripts/pontos.gd).
 
+const Estilo := preload("res://scripts/estilo.gd")
+
 @onready var moto: Node3D = $Moto
 @onready var mapa: Node3D = $Mapa
 @onready var velocimetro: Label = $HUD/Velocimetro
 
+var _mobile := false
+var _resolucao_alvo := 1.0
+var _resolucao_min := 0.5
+var _resolucao_atual := 1.0
+var _amostra_tempo := 0.0
+var _amostra_quadros := 0
+
 
 func _ready() -> void:
+	printerr("JRD start")
+	_mobile = OS.has_feature("mobile")
 	var graficos := preload("res://scripts/opcoes.gd") # Opções > Gráficos
 	var vista := get_viewport()
 	var resolucao := float(graficos.valor("resolucao")) / 100.0
+	_resolucao_alvo = resolucao
+	_resolucao_atual = resolucao
+	_resolucao_min = [0.50, 0.60, 0.75, 0.75][graficos.graficos()] if _mobile else resolucao
 	vista.scaling_3d_scale = resolucao # 3D em menos pixels: a GPU do celular desenha bem menos...
 	if resolucao < 1.0 and RenderingServer.get_current_rendering_method() != "gl_compatibility": # o OpenGL não tem FSR (estica simples)
 		vista.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR # ...e o FSR amplia com nitidez (sem o borrado de esticar)
 		vista.fsr_sharpness = 0.3
 	vista.mesh_lod_threshold = [8.0, 4.0, 1.0, 1.0][graficos.graficos()] # baixo/médio: o LOD automático simplifica cedo (a moto do jogador tem ~60 mil triângulos)
-	if graficos.graficos() < 3:
+	if graficos.graficos() < 3 or _mobile:
 		vista.msaa_3d = Viewport.MSAA_DISABLED
+	if graficos.graficos() < 3 or RenderingServer.get_current_rendering_method() == "gl_compatibility":
 		$WorldEnvironment.environment.glow_enabled = false # brilho em várias passadas pesa na GPU do celular
-	# opção 2 escolhida pelo dono (23/12): mais contraste no AgX (como o TPS Demo oficial da Godot, que usa 1,53) e menos
-	# névoa clara no horizonte; sem mexer na saturação. Antes: contraste 1,25 e perspectiva aérea 0,5.
-	$WorldEnvironment.environment.tonemap_agx_contrast = 1.5
-	$WorldEnvironment.environment.fog_aerial_perspective = 0.2
+	# Clima mais quente/saturado (referência Projeto Grau 2): só Environment e luz, sem tocar em modelos/texturas
+	# e sem ligar efeitos pesados (SSAO/SSR/SDFGI/volumetric fog continuam fora no celular).
+	var env: Environment = $WorldEnvironment.environment
+	var sol: DirectionalLight3D = $Sol
+	sol.light_color = Color(1.0, 0.85, 0.68)
+	sol.light_energy = 2.2
+	sol.rotation_degrees = Vector3(-45.0, -35.0, 0.0)
+	env.ambient_light_energy = 0.4
+	env.fog_light_color = Color(0.86, 0.82, 0.72)
+	env.fog_light_energy = 0.85
+	env.fog_sun_scatter = 0.25
+	env.fog_aerial_perspective = 0.3
+	env.fog_sky_affect = 0.15
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 0.94
+	env.tonemap_agx_contrast = 1.6
+	env.background_energy_multiplier = 0.98
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 1.0
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.15
 	if RenderingServer.get_current_rendering_method() == "gl_compatibility": # celular (OpenGL): sem isso sai escuro e com
-		$WorldEnvironment.environment.tonemap_exposure *= 1.6 # o céu azul carregado; medido contra o Vulkan do PC
-		$WorldEnvironment.environment.background_energy_multiplier *= 1.25
+		env.tonemap_exposure *= 1.6 # o céu azul carregado; medido contra o Vulkan do PC
+		env.background_energy_multiplier *= 1.25
 	# a neblina esconde a borda do que está montado (scripts/mapa.gd)
-	$WorldEnvironment.environment.fog_density = {perto = 0.0045, media = 0.0030, longe = 0.0013}[graficos.valor("distancia")]
+	env.fog_density = {perto = 0.0035, media = 0.0022, longe = 0.0010}[graficos.valor("distancia")]
+	if graficos.graficos() >= 1: # chuva só em médio/alto/ultra; no baixo economiza GPU do celular
+		var chuva := preload("res://scripts/chuva.gd").new() # chuva passageira, barata e automática (scripts/chuva.gd)
+		chuva.name = "Chuva"
+		chuva.montar(self, env, sol, mapa, _mobile)
+		add_child(chuva)
 	var sombras: String = graficos.valor("sombras")
 	$Sol.shadow_enabled = sombras != "nenhuma"
 	if sombras == "perto":
@@ -114,7 +151,7 @@ func _ready() -> void:
 	$HUD/CantoDireito.add_child(_botao("ligar", "ligar_moto", Vector2.ZERO, 0.43))
 	$HUD/CantoSuperior.add_child(_botao("celular", "celular", Vector2.ZERO, 0.5))
 	# Todos os botões num tamanho só (grande: acelerar e soco; médio: freio; o resto pequeno) e em volta do polegar:
-	# [nó, meio (a partir do canto dele), escala na cena]. HudLayout encolhe tudo (x0,55) e aplica o que o jogador mudou.
+	# [nó, meio (a partir do canto dele), escala na cena]. HudLayout encolhe tudo (x0,85) e aplica o que o jogador mudou.
 	const G := 0.85
 	const M := 0.62
 	const P := 0.48
@@ -131,13 +168,24 @@ func _ready() -> void:
 		var n: TouchScreenButton = $HUD.get_node(b[0])
 		n.scale = Vector2.ONE * b[2]
 		n.position = b[1] - n.texture_normal.get_size() * b[2] * 0.5
-	HudLayout.aplicar($HUD) # botões menores e no lugar que o jogador escolheu (Opções > Personalizar controles)
+	# Analógico maior pro polegar no Redmi: base 280 px (x0,85 = 238 lógicos), raio 119 e polegar 46 lógicos,
+	# no canto de baixo à esquerda e livre do minimapa (que termina em y=365). Firme no lugar: STATIC (0) e sem a
+	# região ativa (só pega quando o dedo encosta nele; antes o toque em qualquer lugar puxava o analógico pra lá).
+	var joy: Control = $HUD/Joystick
+	joy.set("joystick_radius", 140.0)
+	joy.set("thumb_radius", 54.0)
+	joy.set("joystick_mode", 0)
+	joy.set("use_active_region", false)
+	joy.size = Vector2(280, 280)
+	joy.position = Vector2(0, 350)
+	HudLayout.aplicar($HUD) # botões no tamanho padrão (x0,85) e no lugar que o jogador escolheu (Opções > Personalizar controles)
 	if HudLayout.editar:
 		var editor := HudLayout.new()
 		add_child(editor)
 		editor.montar($HUD)
 	$HUD/Dinheiro.size = Vector2(200, 30)
 	$HUD/Dinheiro.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_estilo_hud()
 	_policia.montar(mapa, transito, moto, _a_pe, $Carteira, $HUD)
 	_a_pe.policia = _policia
 	Dinheiro.policia = _policia
@@ -174,7 +222,13 @@ func _ready() -> void:
 		_mostrar_hud_a_pe(true)
 		if not _anotado("viu_historia"):
 			_conversa.call_deferred()
+	printerr("JRD antes montar_em_volta")
 	mapa.montar_em_volta(moto.position, minf(mapa._raio, 500.0)) # atrás da tela de carregamento
+	printerr("JRD apos montar_em_volta")
+	_hud_toque_pc() # no PC, sem controles de toque na tela (teclado + mouse)
+	printerr("JRD apos hud_toque_pc")
+	_atualizar_mouse()
+	printerr("JRD apos atualizar_mouse")
 
 
 const HudLayout := preload("res://scripts/hud_layout.gd")
@@ -429,7 +483,61 @@ func _porta_da_loja() -> void:
 			and Vector2(moto.global_position.x - r.x, moto.global_position.z - r.z).length() < 40.0
 
 
+## No PC os controles de toque (joystick, setas e botões da tela) ficam escondidos: usa o teclado e o mouse. No editor
+## de Personalizar controles eles continuam visíveis pra arrastar do mesmo jeito que no celular.
+func _hud_toque_pc() -> void:
+	if _mobile or HudLayout.editar:
+		return
+	for n: Node in $HUD.find_children("*", "TouchScreenButton", true, false):
+		(n as CanvasItem).visible = false
+	for caminho in ["Joystick", "Setas"]:
+		var n := $HUD.get_node_or_null(caminho) as CanvasItem
+		if n:
+			n.visible = false
+
+
+## PC: o mouse fica preso e escondido no jogo (o movimento gira a câmera em scripts/moto.gd / scripts/a_pe.gd); nas
+## janelas e telas de interface (celular, mapa, loja, conversas, chat, editor de controles, pausa) o cursor volta.
+func _atualizar_mouse() -> void:
+	if _mobile:
+		return
+	var livre: bool = get_tree().paused or HudLayout.editar or celular.aberto or $HUD/MapaGrande.visible \
+		or _loja != null or _menu != null
+	if not livre and _escolher != null and _escolher.visible:
+		livre = true
+	if not livre and _entrar_loja != null and _entrar_loja.visible:
+		livre = true
+	if not livre and _chat_campo != null and _chat_campo.visible:
+		livre = true
+	var modo := Input.MOUSE_MODE_VISIBLE if livre else Input.MOUSE_MODE_CAPTURED
+	if Input.mouse_mode != modo:
+		Input.mouse_mode = modo
+
+
+## No celular, se a GPU não segurar o FPS escolhido, baixa o 3D em passos de 10% (até o mínimo do preset);
+## quando sobrar folga, sobe de volta aos poucos. No PC fica sempre na resolução escolhida.
+func _adaptar_resolucao(delta: float) -> void:
+	if not _mobile:
+		return
+	_amostra_tempo += minf(delta, 0.2)
+	_amostra_quadros += 1
+	if _amostra_tempo < 1.5:
+		return
+	var media := _amostra_tempo / _amostra_quadros
+	_amostra_tempo = 0.0
+	_amostra_quadros = 0
+	var alvo := 1.0 / float(maxi(Engine.max_fps, 1))
+	if media > alvo * 1.25 and _resolucao_atual > _resolucao_min:
+		_resolucao_atual = maxf(_resolucao_min, _resolucao_atual - 0.1)
+		get_viewport().scaling_3d_scale = _resolucao_atual
+	elif media < alvo * 1.15 and _resolucao_atual < _resolucao_alvo:
+		_resolucao_atual = minf(_resolucao_alvo, _resolucao_atual + 0.05)
+		get_viewport().scaling_3d_scale = _resolucao_atual
+
+
 func _process(delta: float) -> void:
+	_adaptar_resolucao(delta)
+	_atualizar_mouse()
 	_suavizar_camera(delta)
 	if _vento == null:
 		_vento = ColorRect.new()
@@ -634,8 +742,14 @@ func _rede_caiu(motivo: String) -> void:
 ## Pelo caminho do nó (não pelo nome do autoload): tools/gerar_modelos.gd carrega este script sem os autoloads.
 func _voltar_pro_menu() -> void:
 	_guardar_posicao()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE # saiu do jogo: o cursor volta no menu
 	get_node("/root/Rede").sair()
 	get_node("/root/Carregamento").ir("res://cenas/main_menu.tscn")
+
+
+func _exit_tree() -> void:
+	if not _mobile:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 ## Caído ou no ar não grava: volta do último ponto em que estava andando normal.
@@ -696,6 +810,21 @@ func _montar_hud_a_pe() -> void:
 	_mostrar_hud_a_pe(false)
 
 
+## HUD com a identidade de rua do jogo: números em amarelo quente, contorno escuro pra ler contra o céu claro
+## e mensagens que mudam de cor conforme o estado (combo, aviso, queda). Só tema de Label: custo zero de GPU.
+func _estilo_hud() -> void:
+	var contorno := Color(0.05, 0.05, 0.06, 0.72)
+	for dados: Array in [[$HUD/Velocimetro, Estilo.AMARELO, 5], [$HUD/Pontos, Estilo.TEXTO, 4],
+			[$HUD/Grau, Estilo.AMARELO, 8], [$HUD/Dinheiro, Estilo.TEXTO, 4]]:
+		var l: Label = dados[0]
+		l.add_theme_color_override("font_color", dados[1])
+		l.add_theme_color_override("font_outline_color", contorno)
+		l.add_theme_constant_override("outline_size", dados[2])
+	$HUD/Velocimetro.add_theme_font_override("font", Estilo.FONTE_FORTE)
+	$HUD/Pontos.add_theme_font_size_override("font_size", 21)
+	$HUD/Grau.add_theme_font_override("font", Estilo.FONTE_FORTE)
+
+
 func _botao(icone: String, acao: String, onde: Vector2, escala: float) -> TouchScreenButton:
 	var b := TouchScreenButton.new() # como os do HUD (icons/, tools/icones_hud.py): amarelo ao tocar
 	b.texture_normal = load("res://icons/%s.png" % icone)
@@ -736,6 +865,7 @@ func _mostrar_hud_a_pe(a_pe: bool) -> void:
 	_mira.visible = false # na moto nunca; a pé, só com a pistola (_atualizar_a_pe)
 	_botao_moto.texture_normal = load("res://icons/%s.png" % ("montar" if a_pe else "descer"))
 	_botao_moto.texture_pressed = load("res://icons/%s_apertado.png" % ("montar" if a_pe else "descer"))
+	_hud_toque_pc()
 	_trocar_alvo(_a_pe if a_pe else moto)
 
 

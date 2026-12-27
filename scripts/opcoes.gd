@@ -33,8 +33,8 @@ const PRONTOS := {distancia = ["perto", "perto", "media", "longe"], resolucao = 
 const NIVEIS := ["baixo", "medio", "alto", "ultra"]
 
 # as teclas do project.godot ([input]); mudou lá, muda aqui
-const TECLAS_1 := "W  acelerar\nS  frear (com a moto parada: ré)\nA / D  virar\nSeta ↓  grau (empinar)\nSeta ↑  RL (grau de frente)"
-const TECLAS_2 := "E  superman (só motos até 400 cc)\nR  cortar giro\nC  câmera (1ª / 3ª pessoa)\nF / Q  sobe / desce marcha (câmbio manual)\nG  descer / subir na moto (ou na garupa)   ·   1 / 2  soco / pistola   ·   espaço  atacar\nEsc  menu   ·   botão direito arrastando: gira a câmera   ·   clique no minimapa: mapa"
+const TECLAS_1 := "W  acelerar (a pé: andar / correr)\nS  frear (moto parada: ré; a pé: andar pra trás)\nA / D  virar\nSeta ↓  grau (empinar)\nSeta ↑  RL (grau de frente)"
+const TECLAS_2 := "E  superman (só motos até 400 cc)\nR  cortar giro\nC  câmera (1ª / 3ª pessoa)\nF / Q  sobe / desce marcha (câmbio manual)\nG  descer / subir na moto (ou na garupa)   ·   1 / 2  soco / pistola   ·   espaço  atacar   ·   X pula / Ctrl agacha\nEsc  menu (solta o cursor)   ·   mouse: gira a câmera (fica preso no jogo)   ·   P: celular / mapa"
 
 var _cfg := ConfigFile.new()
 var _botoes := {} # chave -> {valor: [Button, Label da explicação, texto]}
@@ -94,6 +94,10 @@ func _ready() -> void:
 			if escolha[0] == atual:
 				explica.text = escolha[2]
 		caixa.add_child(explica)
+	if OS.has_feature("mobile"):
+		var ultra: Button = _botoes["graficos"]["ultra"][0]
+		ultra.disabled = true
+		ultra.tooltip_text = "Só no PC: no celular o Ultra cai no Baixo."
 	var personalizar := _botao("Personalizar controles (tamanho e lugar dos botões)", 26)
 	personalizar.custom_minimum_size = Vector2(0, 64)
 	personalizar.pressed.connect(func() -> void:
@@ -137,14 +141,18 @@ static func valor(chave: String, cfg: ConfigFile = null) -> String:
 	if cfg == null:
 		cfg = ConfigFile.new()
 		cfg.load(ARQUIVO)
-	var def := NIVEIS[nivel_padrao()]
-	var graf := cfg.get_value("controle", "graficos", def)
-	if graf == "ultra" and not OS.has_feature("mobile"):
-		graf = "alto" # Previne que notebooks/PCs carreguem "Ultra" de saves antigos e travem
+	var def: String = NIVEIS[nivel_padrao()]
+	var graf: String = cfg.get_value("controle", "graficos", def)
+	var forcar_prontos := false
+	if graf == "ultra": # não é pra celular nem pra save antigo no PC: evita carregar tudo no máximo e travar
+		forcar_prontos = true
+		graf = "baixo" if OS.has_feature("mobile") else "alto"
 	var nivel := maxi(NIVEIS.find(graf), 0)
 	if chave == "graficos":
 		return NIVEIS[nivel]
 	if PRONTOS.has(chave):
+		if forcar_prontos:
+			return PRONTOS[chave][nivel] # ignora distância/sombra/trânsito pesados salvos junto com o Ultra antigo
 		return cfg.get_value("controle", chave, PRONTOS[chave][nivel])
 	for item in ITENS:
 		if item[0] == chave:
@@ -159,9 +167,12 @@ static func nivel_padrao() -> int:
 
 
 func _escolher(chave: String, escolha: String, explica: Label, texto: String) -> void:
-	_cfg.set_value("controle", chave, escolha)
+	var efetiva := escolha
+	if chave == "graficos" and escolha == "ultra" and OS.has_feature("mobile"):
+		efetiva = "baixo" # no celular o pronto Ultra cai no Baixo (o botão fica desativado na tela)
+	_cfg.set_value("controle", chave, efetiva)
 	if chave == "graficos": # o pronto escolhe todas as de baixo
-		var nivel := NIVEIS.find(escolha)
+		var nivel := NIVEIS.find(efetiva)
 		for k: String in PRONTOS:
 			var v: String = PRONTOS[k][nivel]
 			_cfg.set_value("controle", k, v)

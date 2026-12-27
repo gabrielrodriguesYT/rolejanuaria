@@ -81,7 +81,7 @@ static func montar(mapa: Node3D) -> Node3D:
 	bloquete.normal_texture = load("res://texturas/bloquete/normal.png")
 	bloquete.roughness = 0.9
 	bloquete.uv1_scale = Vector3(2.0, 2.0, 1.0) # a textura tem 2 m (o UV do chão repete a cada 4 m)
-	bloquete.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	bloquete.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if OS.has_feature("mobile") else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	g.bloquete.gravar(mesh, bloquete)
 	var mi := MeshInstance3D.new()
 	mi.name = "Predios"

@@ -276,7 +276,8 @@ var _soltou := 0.0 # s de acelerador fechado com giro alto (pop and bang)
 ## sai de fábrica com o mapa "quente" e é a baixa cilindrada mais remapeada daqui); as de rua fraquinho, as de pista forte.
 const POPS := {zx10r = 1.0, zx6r = 0.9, ducati = 0.9, mt09 = 0.85, s1000rr = 0.8, motogp = 0.7, cbr1000 = 0.6, z900 = 0.6,
 	h2r = 0.5, cbr600 = 0.5, r15 = 0.45, gsx = 0.35, xj6 = 0.3, gs = 0.3, africa = 0.25}
-var _orbita := 0.0 # giro da câmera de 3ª pessoa em volta da moto (arrastando o dedo na tela)
+var _orbita := 0.0 # giro da câmera de 3ª pessoa em volta da moto (mouse no PC ou arrastando o dedo na tela)
+var _olhar := Vector2.ZERO # 1ª pessoa no PC: giro livre da cabeça (x = rumo, y = cima/baixo)
 var _cam_atraso := 0.0 # a câmera de 3ª pessoa demora um pouco pra acompanhar a virada (fica liso, não preso na moto)
 var _rumo_antes := 0.0
 var _corpo_lado := 0.0 # -1..1: quanto o piloto saiu do banco pro lado da curva
@@ -300,6 +301,9 @@ var _passo := 0.0 # passada dos pés empurrando de ré
 var _ronco_longe: AudioStreamPlayer3D # moto de outro jogador: o ronco dela, ouvido de onde ela está
 var moto_nome := "cg160" # chave em MOTOS
 var _moto: Dictionary = MOTOS.cg160
+var _fumaca: CPUParticles3D
+var _poeira: CPUParticles3D
+var _sombra_blob: MeshInstance3D
 var _rpm_lenta := RPM_LENTA
 var _rpm_max := RPM_MAX
 var _explosoes := [0.0]
@@ -389,6 +393,113 @@ func _ready() -> void:
 	cambio_manual = opcoes.get_value("controle", "cambio", "auto") == "manual"
 	_base_tp = camera_tp.transform
 	_aplicar_camera()
+	_criar_particulas()
+	if preload("res://scripts/opcoes.gd").valor("sombras") == "nenhuma":
+		_criar_sombra_blob() # sem sombra real (presets baixo/médio): mancha escura barata que assenta a moto no chão
+
+
+## Sombra falsa: um quad radial escuro no chão (1 draw call), só para a moto do jogador.
+func _criar_sombra_blob() -> void:
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.0, 0.0, 0.0, 0.5))
+	grad.set_color(1, Color(0.0, 0.0, 0.0, 0.0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.width = 48
+	tex.height = 48
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.albedo_color = Color.WHITE
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.15, 2.35)
+	quad.material = mat
+	_sombra_blob = MeshInstance3D.new()
+	_sombra_blob.name = "SombraBlob"
+	_sombra_blob.mesh = quad
+	_sombra_blob.rotation.x = -PI * 0.5
+	_sombra_blob.position = Vector3(0.0, 0.045, 0.15)
+	_sombra_blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sombra_blob.visible = false
+	add_child(_sombra_blob)
+
+
+## Fumaça leve do escape e poeira na terra: dois CPUParticles3D pequenos, sem luz nem textura em disco.
+func _criar_particulas() -> void:
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1, 1, 1, 1))
+	grad.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.width = 32
+	tex.height = 32
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = tex
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.billboard_keep_scale = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1, 1)
+	quad.material = mat
+	_fumaca = CPUParticles3D.new()
+	_fumaca.name = "Fumaca"
+	_fumaca.amount = 10
+	_fumaca.lifetime = 0.7
+	_fumaca.local_coords = false
+	_fumaca.mesh = quad
+	_fumaca.direction = Vector3(0.0, 0.45, 1.0)
+	_fumaca.spread = 16.0
+	_fumaca.gravity = Vector3(0.0, 0.35, 0.0)
+	_fumaca.initial_velocity_min = 0.5
+	_fumaca.initial_velocity_max = 1.1
+	_fumaca.scale_amount_min = 0.07
+	_fumaca.scale_amount_max = 0.16
+	_fumaca.color = Color(0.8, 0.8, 0.82, 0.3)
+	_fumaca.position = Vector3(0.21, 0.44, 0.74)
+	_fumaca.emitting = false
+	visual.add_child(_fumaca)
+	_poeira = CPUParticles3D.new()
+	_poeira.name = "Poeira"
+	_poeira.amount = 8
+	_poeira.lifetime = 0.55
+	_poeira.local_coords = false
+	_poeira.mesh = quad
+	_poeira.direction = Vector3(0.0, 0.4, 1.0)
+	_poeira.spread = 24.0
+	_poeira.gravity = Vector3(0.0, 0.25, 0.0)
+	_poeira.initial_velocity_min = 0.3
+	_poeira.initial_velocity_max = 0.9
+	_poeira.scale_amount_min = 0.14
+	_poeira.scale_amount_max = 0.28
+	_poeira.color = Color(0.72, 0.6, 0.45, 0.32)
+	_poeira.position = Vector3(0.0, 0.1, 0.55)
+	_poeira.emitting = false
+	visual.add_child(_poeira)
+
+
+func _atualizar_particulas(acel: float, cortando: bool) -> void:
+	if _fumaca == null:
+		return
+	var na_moto := not carro and not caido
+	if _sombra_blob != null:
+		_sombra_blob.visible = not caido and not primeira_pessoa
+	_fumaca.emitting = na_moto and ligada
+	if _fumaca.emitting:
+		_fumaca.speed_scale = 0.75 + 0.65 * acel
+		var boca := visual.get_node_or_null("EscapeDore" if _esc().get("modelo", "") == "EscapeDore" and visual.get_node_or_null("EscapeDore") != null and visual.get_node("EscapeDore").visible else "EscapeOriginal")
+		if boca != null:
+			_fumaca.position = boca.position + Vector3(0.16, 0.36, 0.5)
+	_poeira.emitting = na_moto and na_terra and absf(velocidade) > 4.0
 
 
 ## Se o jogador já comprou essa moto na garagem (a CG 160 todo mundo tem).
@@ -1411,6 +1522,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("camera"):
 		primeira_pessoa = not primeira_pessoa
 		_orbita = 0.0
+		_olhar = Vector2.ZERO
 		_aplicar_camera()
 	if InputMap.has_action("ligar_moto") and Input.is_action_just_pressed("ligar_moto") and not caido:
 		ligada = not ligada
@@ -1447,6 +1559,7 @@ func _process(delta: float) -> void:
 			_pilotar(delta, 0.0 if cortando else acel)
 
 	_rodas_e_direcao(delta)
+	_atualizar_particulas(acel, cortando)
 
 	# câmbio automático: primeira marcha cujo limite ainda não foi passado; giro proporcional à velocidade
 	if not cambio_manual:
@@ -1486,7 +1599,7 @@ func _process(delta: float) -> void:
 		var acelerando := maxf(piloto.mexer, 0.0) * deitado # frear levanta o tronco: não precisa compensar
 		compensa_pitch = CAM_FP_MEXER_PITCH * acelerando + CAM_FP_AGACHAR_PITCH * agachar_fp * deitado + CAM_FP_CURVAR_PITCH * curvar_fp * deitado
 		compensa_altura = CAM_FP_MEXER_ALTURA * acelerando + CAM_FP_AGACHAR_ALTURA * agachar_fp * deitado + CAM_FP_ESPORTIVA_ALTURA * esportiva_fp * deitado
-	_cam_fp.rotation = Vector3(-0.09, 0, 0) if carro else Vector3(lerpf(-0.47, -0.18, _s) + compensa_pitch, 0, -_inclinacao * 0.5)
+	_cam_fp.rotation = Vector3(-0.09, 0, 0) if carro else Vector3(clampf(lerpf(-0.47, -0.18, _s) + compensa_pitch + _olhar.y, -1.05, 0.55), _olhar.x, -_inclinacao * 0.5)
 	if _cam_fp == camera_fp: # a vista do piloto com o acerto do banco (o corpo fica sentado no banco de verdade)
 		var vista: Vector3 = ajuste.banco + Vector3(0, 0, _moto.get("olho_atras", 0.0))
 		camera_fp.position = _olho + camera_fp.get_parent().global_basis.inverse() * (visual.global_basis * (vista * (1.0 - _s) + Vector3(0, compensa_altura, 0))) # deitado: a vista vai com a cabeça até o painel
@@ -1955,9 +2068,20 @@ func por_em(lugar: Transform3D) -> void:
 
 
 ## 3ª pessoa: arrastar o dedo na parte de cima/meio da tela (longe dos botões) gira a câmera 360° em volta da moto;
-## no PC, arrastar com o botão direito do mouse.
+## no PC o mouse preso gira a câmera (na 1ª pessoa, olha livre ao redor). No PC com o cursor solto (menu/UI), o botão
+## direito arrastando também gira.
 func _unhandled_input(evento: InputEvent) -> void:
-	if primeira_pessoa or mundo == null:
+	if mundo == null:
+		return
+	var mouse_preso := not OS.has_feature("mobile") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if evento is InputEventMouseMotion and mouse_preso:
+		if primeira_pessoa:
+			_olhar.x = wrapf(_olhar.x - evento.relative.x * 0.006, -PI, PI)
+			_olhar.y = clampf(_olhar.y - evento.relative.y * 0.004, -0.55, 0.55)
+		else:
+			_orbita = wrapf(_orbita - evento.relative.x * 0.01, -PI, PI)
+		return
+	if primeira_pessoa:
 		return
 	var tela := get_viewport().get_visible_rect().size
 	if evento is InputEventScreenDrag and evento.position.y < tela.y * 0.62 and evento.position.x > 260.0 and evento.position.x < tela.x - 300.0:

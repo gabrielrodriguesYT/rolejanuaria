@@ -4,7 +4,7 @@ extends CanvasLayer
 ## editor: arrasta qualquer botão, - / + muda o tamanho do escolhido, "Todos" muda o de todos. Fica em user://hud.cfg.
 
 const ARQUIVO := "user://hud.cfg"
-const ESCALA_PADRAO := 0.55 # do tamanho antigo (o acelerador tampava 1/3 da altura da tela)
+const ESCALA_PADRAO := 0.85 # do tamanho antigo (botões maiores pra celular fraco: analógico e o resto fácil de tocar)
 const TRANSPARENCIA := 0.8
 const OPCOES := "res://cenas/opcoes.tscn"
 static var editar := false # Opções pediu o editor: jogo.gd monta ele ao entrar
